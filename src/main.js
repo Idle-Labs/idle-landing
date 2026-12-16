@@ -29,10 +29,27 @@ function renderYear(year) {
   }
   shownYear = year;
 }
+const pipesMQ = window.matchMedia('(min-width: 1100px) and (min-height: 640px)');
+const pipes = document.querySelector('.story__pipes');
+const story = document.querySelector('#story');
+
 function setYear(year, final) {
   if (!yearEl) return;
   yearEl.classList.toggle('is-final', final);
   if (year === shownYear) return;
+  if (pipesMQ.matches && shownYear && !reduced) {
+    // Pipes layout: the new year slides out of the right pipe, the old one moves on.
+    yearEl.getAnimations().forEach((a) => a.cancel());
+    const dir = Number(year) > Number(shownYear) ? 1 : -1;
+    shownYear = year;
+    const out = yearEl.animate([{ transform: 'none', opacity: 1 }, { transform: `translateX(${dir * 24}%)`, opacity: 0 }], { duration: 180, easing: 'ease-in', fill: 'forwards' });
+    out.finished.then(() => {
+        renderYear(year);
+        out.cancel();
+        yearEl.animate([{ transform: `translateX(${dir > 0 ? -100 : 24}%)`, opacity: dir > 0 ? 1 : 0 }, { transform: 'none', opacity: 1 }], { duration: 560, easing: EASE_OUT });
+      }, () => {});
+    return;
+  }
   if (!shownYear || reduced || year.length !== shownYear.length) {
     renderYear(year);
     return;
@@ -77,6 +94,14 @@ function update() {
     if (seen) current = ev;
   }
   if (current) setYear(current.dataset.year, current === pareto);
+
+  if (pipes && story && pipesMQ.matches) {
+    // Visible while the year is pinned to the pipe: from the story's start until the rail stops sticking.
+    const r = story.getBoundingClientRect();
+    const rail = yearEl.parentElement.getBoundingClientRect();
+    const on = r.top < vh * 0.4 && rail.bottom > vh - 20;
+    if (pipes.classList.contains('is-on') !== on) pipes.classList.toggle('is-on', on);
+  }
 
   // Colour handoff: starts when the Pareto event reaches the reading line, completes
   // when the Pareto call to action is in view, then hands back to Idle navy.
@@ -256,4 +281,15 @@ if (guard && guard.showModal) {
     target = null;
   });
   guard.addEventListener('click', (e) => { if (e.target === guard) guard.close('cancel'); });
+}
+
+// Footer mascot: hover waves (CSS), click makes it hop and spin.
+const bot = document.querySelector('[data-bot]');
+if (bot && !reduced) {
+  bot.addEventListener('click', () => {
+    bot.classList.remove('is-hop');
+    void bot.offsetWidth; // restart the animation on repeated clicks
+    bot.classList.add('is-hop');
+  });
+  bot.addEventListener('animationend', (e) => { if (e.animationName === 'bot-hop') bot.classList.remove('is-hop'); });
 }
