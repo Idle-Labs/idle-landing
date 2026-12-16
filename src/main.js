@@ -268,13 +268,28 @@ if (guard && guard.showModal) {
   guard.addEventListener('click', (e) => { if (e.target === guard) guard.close('cancel'); });
 }
 
-// Footer mascot: hover waves (CSS), click makes it hop and spin.
+// Footer mascot: hover waves (CSS). Click: it turns around, dashes to the Idle logo,
+// turns again and runs back to its spot.
 const bot = document.querySelector('[data-bot]');
-if (bot && !reduced) {
+const footLogo = document.querySelector('.site-footer__brand img');
+if (bot && footLogo && !reduced) {
+  let running = null;
   bot.addEventListener('click', () => {
-    bot.classList.remove('is-hop');
-    void bot.offsetWidth; // restart the animation on repeated clicks
-    bot.classList.add('is-hop');
+    if (running) return;
+    const b = bot.getBoundingClientRect();
+    const l = footLogo.getBoundingClientRect();
+    const dx = Math.min(0, l.right + 12 - b.left);
+    const at = (x, y, sx, r = 0) => ({ transform: `translate(${x}px, ${y}px) rotate(${r}deg) scaleX(${sx})` });
+    running = bot.animate([
+      { ...at(0, 0, 1), offset: 0 },
+      { ...at(0, -10, -1), offset: 0.1, easing: 'cubic-bezier(0.5, 0, 0.75, 0)' },
+      { ...at(dx * 0.5, -26, -1, -6), offset: 0.26 },
+      { ...at(dx, 0, -1, -2), offset: 0.42, easing: 'ease-out' },
+      { ...at(dx, -12, 1), offset: 0.52, easing: 'cubic-bezier(0.5, 0, 0.75, 0)' },
+      { ...at(dx * 0.5, -26, 1, 6), offset: 0.7 },
+      { ...at(0, 0, 1, 2), offset: 0.86, easing: 'ease-out' },
+      { ...at(0, 0, 1), offset: 1 },
+    ], { duration: 1700, easing: 'linear' });
+    running.finished.finally(() => { running = null; });
   });
-  bot.addEventListener('animationend', (e) => { if (e.animationName === 'bot-hop') bot.classList.remove('is-hop'); });
 }
