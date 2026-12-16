@@ -28,28 +28,43 @@
           <div class="hero__noise"></div>
         </div>
         <div class="wrap hero__inner">
-          <p class="hero__years reveal" style="--i: 0">Idle Finance, 2019 &ndash; 2025</p>
           <h1 class="hero__title">
-            <span class="reveal" style="--i: 1">Pioneering DeFi yield</span>
+            <span class="reveal" style="--i: 0">Pioneering DeFi</span>
+            <span class="reveal" style="--i: 1">yield automation</span>
             <span class="reveal" style="--i: 2">since 2019.</span>
           </h1>
+          <div class="hero__row">
+          <div>
           <p class="hero__lede reveal" style="--i: 3">
-            Idle was one of the first protocols to automate yield on Ethereum, moving deposits between
-            lending markets so no capital sat idle. The products are no longer maintained, but the
-            contracts are still on-chain and every deposit can still be withdrawn.
+            Idle was one of the first protocols to automate and optimize yield on Ethereum,
+            automatically rebalancing funds between lending markets so no capital sat still.
           </p>
           <div class="hero__actions reveal" style="--i: 4">
             <a class="btn btn--primary" href="https://app.idle.finance/">Open the legacy app</a>
             <a class="btn" href="https://docs.idle.finance/">Read the docs</a>
-            <a class="btn btn--quiet" href="#recover">Recover funds</a>
+          </div>
+          </div>
+
+          <figure class="rebal reveal" style="--i: 5">
+            <div class="rebal__bar" aria-hidden="true">
+              <span style="--w: 45"></span><span style="--w: 25"></span><span style="--w: 20"></span><span style="--w: 10"></span>
+            </div>
+            <ul class="rebal__legend" aria-hidden="true">
+              <li><i></i>Compound <b>45%</b></li>
+              <li><i></i>Aave <b>25%</b></li>
+              <li><i></i>dYdX <b>20%</b></li>
+              <li><i></i>Fulcrum <b>10%</b></li>
+            </ul>
+            <figcaption>How an Idle pool worked: deposits were split across lending markets and rebalanced as rates moved. Illustration.</figcaption>
+          </figure>
           </div>
         </div>
 
         <div class="wrap">
           <ul class="facts" aria-label="Status">
             <li>
-              <strong>No new deposits.</strong>
-              Vaults are closed to new funds and no longer rebalanced or monitored.
+              <strong>Strategies no longer maintained.</strong>
+              Vaults still earn yield, but strategies are no longer rebalanced or monitored.
             </li>
             <li>
               <strong>Withdrawals always open.</strong>
@@ -57,7 +72,7 @@
             </li>
             <li>
               <strong>The team is building Pareto.</strong>
-              For current products, go to <a href="https://pareto.credit/">pareto.credit</a>.
+              Something new: credit infrastructure that brings institutional lending on-chain, at <a href="https://pareto.credit/">pareto.credit</a>.
             </li>
           </ul>
         </div>
@@ -130,18 +145,17 @@
               <p class="event__when">2020</p>
               <h3>More yield sources, and a view on risk</h3>
               <p>
-                Aave, dYdX and the DAI Savings Rate joined Compound and Fulcrum, across DAI, USDC and
+                Aave, dYdX and the DAI Savings Rate joined Compound and bZx Fulcrum, across DAI, USDC and
                 USDT. Idle v3 added the Risk-Adjusted strategy, built on the DeFiScore framework from
                 Consensys, which weighs the safety of each protocol alongside its rate. In DeFi Summer
                 the vaults began harvesting governance tokens from every protocol they used and passing
                 them on to depositors.
               </p>
-              <div class="logos logos--sources" aria-label="Yield sources over the years">
+              <div class="logos" aria-label="Early yield sources">
                 <img src="/assets/protocols/compound-full.svg" alt="Compound" />
                 <img src="/assets/protocols/aave-full.svg" alt="Aave" />
-                <img src="/assets/protocols/lido-full.svg" alt="Lido" />
-                <img src="/assets/protocols/morpho-full.svg" alt="Morpho" />
-                <img src="/assets/protocols/clearpool-full.svg" alt="Clearpool" />
+                <img src="/assets/protocols/dydx.svg" alt="dYdX" />
+                <span class="chip"><img src="/assets/protocols/fulcrum-mark.svg" alt="" />bZx Fulcrum</span>
               </div>
               <p class="event__src">Sources: <a href="https://iq.wiki/wiki/idle">IQ.wiki</a>, <a href="https://medium.com/idle-finance/2020-in-review-a-year-full-of-yield-c296869c838d">Idle, 2020 in review</a></p>
             </li>
@@ -207,9 +221,16 @@
                 Automation moved from optimising yield to shaping risk. Perpetual Yield Tranches split a
                 strategy into a Senior side, protected first, and a Junior side that earns more in
                 exchange for absorbing losses. The beta opened on DAI, Lido stETH followed in February
-                2022, then Morpho, Clearpool, Gearbox and Instadapp on Ethereum, Optimism and Polygon
-                zkEVM.
+                2022, then Euler, Morpho, Clearpool, Ethena, Gearbox and Instadapp on Ethereum, Optimism
+                and Polygon zkEVM.
               </p>
+              <div class="logos" aria-label="Yield Tranches sources">
+                <img src="/assets/protocols/lido-full.svg" alt="Lido" />
+                <img src="/assets/protocols/morpho-full.svg" alt="Morpho" />
+                <img src="/assets/protocols/clearpool-full.svg" alt="Clearpool" />
+                <span class="chip"><img src="/assets/protocols/euler.svg" alt="" />Euler</span>
+                <span class="chip"><img src="/assets/protocols/ethena.svg" alt="" />Ethena</span>
+              </div>
               <p class="event__src">Sources: <a href="https://medium.com/idle-finance/idle-perpetual-yield-tranches-time-to-build-gitcoin-gr-11-55812f90e171">Idle, Sep 2021</a>, <a href="https://cryptoslate.com/lido-and-idle-dao-launch-new-risk-adjusted-eth-2-0-staking-products/">CryptoSlate, Feb 2022</a></p>
             </li>
 
@@ -217,16 +238,16 @@
               <p class="event__when">2023 &ndash; 2024</p>
               <h3>Toward on-chain credit</h3>
               <p>
-                Tranches on Clearpool brought institutional borrowers on-chain, and the first credit
-                vaults followed in 2024. The demand was real, and so were the limits: credit needs
+                Yield Tranches on institutional credit brought institutional lenders and borrowers
+                on-chain, and the first credit vaults followed in 2024. The demand was real, and so were the limits: credit needs
                 underwriting, legal terms and settlement that a yield aggregator was never designed
                 to carry.
               </p>
               <p class="event__src">Source: <a href="https://docs.idle.finance/developers/security/audits">Idle audits</a></p>
             </li>
 
-            <li class="event event--pareto" data-year="2024">
-              <p class="event__when">December 2024</p>
+            <li class="event event--pareto" data-year="2025">
+              <p class="event__when">January 2025</p>
               <h3>Idle becomes Pareto</h3>
               <p>
                 On-chain credit needed a sturdier, customisable base layer. The team built it as Pareto,
@@ -255,19 +276,25 @@
             two ways out.
           </p>
 
-          <div class="recover__grid">
-            <div class="way">
+          <div class="way">
+            <div class="way__head">
               <h3>With the legacy app</h3>
+            </div>
+            <div class="way__body">
               <p>
                 Connect the wallet you deposited from, open your position and withdraw. This is the
                 simplest route while the app is online.
               </p>
               <a class="btn btn--primary" href="https://app.idle.finance/">Open the legacy app</a>
             </div>
+          </div>
 
-            <div class="way way--wide">
+          <div class="way">
+            <div class="way__head">
               <h3>Directly on Etherscan</h3>
               <p>If the app is down or doesn&rsquo;t show your position, call the contract yourself.</p>
+            </div>
+            <div class="way__body">
               <ol class="steps">
                 <li>
                   Find the Idle token in your wallet: <code>idleDAI</code>, <code>idleUSDC</code> and

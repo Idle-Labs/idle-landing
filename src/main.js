@@ -63,3 +63,39 @@ function onScroll() {
 window.addEventListener('scroll', onScroll, { passive: true });
 window.addEventListener('resize', onScroll);
 update();
+
+// Hero illustration: re-split the pool across lending markets every few seconds.
+const rebal = document.querySelector('.rebal');
+if (rebal && !reduced) {
+  const segs = [...rebal.querySelectorAll('.rebal__bar span')];
+  const pcts = [...rebal.querySelectorAll('.rebal__legend b')];
+  const splits = [
+    [45, 25, 20, 10],
+    [20, 40, 25, 15],
+    [30, 15, 40, 15],
+    [15, 30, 20, 35],
+    [35, 30, 10, 25],
+  ];
+  let step = 0;
+  const count = (el, from, to) => {
+    const t0 = performance.now();
+    const tick = (now) => {
+      const k = Math.min(1, (now - t0) / 1200);
+      const e = 1 - Math.pow(1 - k, 3);
+      el.textContent = `${Math.round(from + (to - from) * e)}%`;
+      if (k < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  setInterval(() => {
+    if (document.hidden) return;
+    const prev = splits[step];
+    step = (step + 1) % splits.length;
+    const next = splits[step];
+    segs.forEach((s, i) => s.style.setProperty('--w', next[i]));
+    pcts.forEach((p, i) => count(p, prev[i], next[i]));
+    rebal.classList.remove('is-moving');
+    void rebal.offsetWidth;
+    rebal.classList.add('is-moving');
+  }, 3200);
+}
