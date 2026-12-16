@@ -205,8 +205,10 @@ h1, h2, h3 { font-family: var(--display); color: var(--paper); margin: 0; }
 
 .logos { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 30px; margin: 22px 0 6px; }
 .logos img { height: 22px; width: auto; filter: brightness(0) invert(1); opacity: .72; }
-.logos--investors { display: grid; grid-template-columns: repeat(3, minmax(0, 160px)); justify-content: start; align-items: center; gap: 22px clamp(16px, 4vw, 44px); }
-.logos--investors img { height: 30px; max-width: 100%; object-fit: contain; object-position: left center; }
+.logos--investors { gap: 10px 32px; } /* the break is its own 0px line, so rows end up 20px apart */
+.logos__break { flex-basis: 100%; height: 0; }
+@media (max-width: 600px) { .logos--investors { gap: 7px 20px; } .logos--investors img { height: 24px !important; } }
+.logos--investors img { height: 30px; max-width: 100%; }
 .chip { display: inline-flex; align-items: center; gap: 8px; font: 600 17px/1 var(--display); color: rgb(255 255 255 / .78); letter-spacing: -0.01em; }
 .chip img { height: 24px; width: 24px; filter: none; opacity: 1; border-radius: 6px; }
 
