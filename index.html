@@ -1,804 +1,462 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#081336" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" href="/assets/fonts/OpenSansBold.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="/assets/fonts/SourceSansProRegular.ttf" as="font" type="font/ttf" crossorigin />
 
-<!DOCTYPE html>
-<html lang=en>
-<head>
-<meta charset=utf-8>
-<title>Idle Finance - The Yield Automation Protocol</title>
-<meta http-equiv=X-UA-Compatible content="IE=edge">
-<meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1">
-<meta name=description content="Idle offers first-rate yield optimization and risk tranching strategies. Get the best yield by using, integrating or building on top of Idle’s products.">
-<meta property=og:description content="Idle offers first-rate yield optimization and risk tranching strategies. Get the best yield by using, integrating or building on top of Idle’s products.">
-<meta property=og:title content="Idle Finance - The Yield Automation Protocol">
-<meta property=og:type content=website>
-<meta property=og:url content=https://idle.finance/ >
-<meta property=og:site_name content="Idle Finance - The Yield Automation Protocol">
-<meta property=og:title content="Idle Finance - The Yield Automation Protocol">
-<meta property=og:description content="Idle offers first-rate yield optimization and risk tranching strategies. Get the best yield by using, integrating or building on top of Idle’s products.">
-<meta property=og:image:width content=1200>
-<meta property=og:image:height content=630>
-<meta property=og:image content=https://idle.finance/assets/img/og-image.3ed44d.png>
-<meta property=og:image:alt content="Idle offers first-rate yield optimization and risk tranching strategies. Get the best yield by using, integrating or building on top of Idle’s products.">
-<meta name=twitter:card content=summary>
-<meta name=twitter:image content=https://idle.finance/assets/img/og-image.3ed44d.png>
-<meta name=twitter:title content="Idle Finance - The Yield Automation Protocol">
-<meta name=twitter:description content="Idle offers first-rate yield optimization and risk tranching strategies. Get the best yield by using, integrating or building on top of Idle’s products.">
-<noscript>
-<meta http-equiv=refresh content="0;url=/no-script.html">
-</noscript>
-<link rel=alternate hreflang=x-default href=https://idle.finance/ >
-<link rel=preload as=image href=/assets/img/bgCircles-desktop1.813090.svg>
-<link rel=preload as=image href=/assets/img/bgCircles-tablet1.5742b5.svg>
-<link rel=preload as=image href=/assets/img/video-placeholder.2851c4.png>
-<link rel=apple-touch-icon sizes=180x180 href=/assets/img/apple-touch-icon.627d3f.png>
-<link rel=icon type=image/png sizes=32x32 href=/assets/img/favicon-32x32.289f89.png>
-<link rel=icon type=image/png sizes=16x16 href=/assets/img/favicon-16x16.7bce08.png>
-<link rel=manifest href=/assets/site.webmanifest>
-<link rel=mask-icon href=/assets/img/safari-pinned-tab.f50ffe.svg color=#5bbad5>
-<meta name=msapplication-TileColor content=#2b5797>
-<meta name=theme-color content=#ffffff>
-<script id=window.appReady>"use strict";var ild=!1,cbs=[],w=window,ercbs=[];w.addEventListener("load",(function(){ild=!0,cbs.forEach((function(c){try{c()}catch(c){ercbs.forEach((function(n){return n(c)}))}})),cbs=null})),w.appReady=function(c){c&&(ild?c():cbs.push(c))},w.appReady.addErrorHandler=function(c){ercbs.push(c)}</script>
-<link href=/24.25ce65.css rel=stylesheet>
-<link href=/home.cdf80f.css rel=stylesheet>
-<script>window.ga=window.ga||function(){(ga.q=ga.q||[]).push(arguments)},ga.l=+new Date,ga("create","UA-156373850-1","auto"),ga("send","pageview")</script>
-<script async src=https://www.google-analytics.com/analytics.js></script>
-</head>
-<body class=locale-en>
-<div class=preloader>
-<div class=preloader__logo-wrap>
-<svg fill=none height=87 viewBox="0 0 62 87" width=62 xmlns=http://www.w3.org/2000/svg><g clip-rule=evenodd fill=#fff fill-rule=evenodd><path d="M28 0v70H0V16.97zM34 87V17h28v53.132z"/></g></svg>
-</div>
-<div class=loading-line> </div>
-</div>
-<header id=header class=header>
-<div id=banner>
-<p class=desc-2>Idle is now Pareto – the credit coordination protocol. Explore <a id=link href=https://pareto.credit/ target=_blank>pareto.credit</a> and earn rewards as Credit Vault liquidity provider. $PAR token will be released in 2025</p>
-</div>
-<div class=bg></div>
-<a class=logo href=/ aria-label="Idle finance">
-<svg width=75 height=35 viewBox="0 0 75 35" fill=none xmlns=http://www.w3.org/2000/svg><path fill-rule=evenodd clip-rule=evenodd d="M9.556 2.333v23.915H0V8.13l9.556-5.798zM11.467 32.093V8.033h9.557V26.297l-9.557 5.797z" fill=#fff /><path d="M31.561 10.839h3.058v15.459H31.56v-15.46z" fill=#fff /><path d="M31.561 10.839h3.058v15.459H31.56v-15.46zM51.937 18.52c0 4.27-3.449 7.732-7.703 7.732-4.254 0-7.702-3.462-7.702-7.732 0-4.271 3.449-7.733 7.702-7.733 4.254 0 7.703 3.462 7.703 7.732zm-12.324 0c0 2.562 2.07 4.639 4.621 4.639 2.553 0 4.622-2.077 4.622-4.64 0-2.562-2.07-4.639-4.622-4.639s-4.621 2.077-4.621 4.64z" fill=#fff /><path d="M48.856 6.31h3.08v20.027h-3.08V6.31zM53.807 6.227h3.081v20.027h-3.08V6.227zM74.06 19.77a7.852 7.852 0 0 0-1.151-5.44 7.703 7.703 0 0 0-4.451-3.274 7.62 7.62 0 0 0-5.475.57 7.752 7.752 0 0 0-3.699 4.12 7.863 7.863 0 0 0-.032 5.564 7.755 7.755 0 0 0 3.651 4.164 7.62 7.62 0 0 0 5.468.633 7.699 7.699 0 0 0 4.489-3.22l-2.562-1.727a4.62 4.62 0 0 1-2.693 1.933 4.572 4.572 0 0 1-3.28-.38 4.653 4.653 0 0 1-2.192-2.499 4.718 4.718 0 0 1 .02-3.339 4.65 4.65 0 0 1 2.22-2.472 4.572 4.572 0 0 1 3.284-.341c1.1.3 2.05.998 2.67 1.964.62.965.867 2.128.691 3.265l3.042.48z" fill=#fff /><path d="M60.24 17.074h13.617l.192 2.694h-13.81v-2.694z" fill=#fff /></svg>
-</a>
-<div class=navigation>
-<div class=navigation__link>
-<a class="navigation__link-text label-1" href=https://app.idle.finance/#/stats target=_blank>
-Analytics
-</a>
-</div>
-<div class=navigation__link>
-<a class="navigation__link-text label-1" href=https://docs.idle.finance/ target=_blank>
-Docs
-</a>
-</div>
-<div class=navigation__link>
-<div class="navigation__link-text label-1 anchor-item" data-anchor=community href="">
-Governance
-</div>
-</div>
-<div class=navigation__link>
-<div class="navigation__link-text label-1 anchor-item" data-anchor=players href="">
-Partners
-</div>
-</div>
-<div class=navigation__link>
-<a class="navigation__link-text label-1" href=https://docs.idle.finance/developers/security target=_blank>
-Security
-</a>
-</div>
-</div>
-<div class=buttons-block>
-<a class="btn btn-main" href=https://app.idle.finance target=_blank>
-<span class="btn-label btn-label-2">Enter App</span>
-</a>
-<div class=mobile-menu-button>
-<div class=burger-btn></div>
-</div>
-</div>
-<style type=text/css>.iubenda-granular-controls-container{display:none!important}#iubenda-cs-banner .iubenda-cs-opt-group-custom,#iubenda-cs-banner .iubenda-cs-opt-group-custom .iubenda-cs-customize-btn{line-height:20px!important;height:20px!important;padding:0!important;margin:0!important;margin-top:4px!important}#iubenda-iframe #iubFooterBtnContainer button{background-color:#0c48a4!important}#iubenda-cs-banner .iubenda-cs-opt-group-custom button.iubenda-cs-customize-btn.hover{color:#fff!important;box-shadow:none!important}#iubenda-cs-banner .iubenda-cs-opt-group button.iubenda-cs-customize-btn{text-decoration:underline!important}</style>
-<script type=text/javascript>var _iub=_iub||[];_iub.csConfiguration={askConsentAtCookiePolicyUpdate:!0,cookiePolicyInOtherWindow:!0,countryDetection:!0,enableLgpd:!0,enableRemoteConsent:!0,enableUspr:!0,gdprAppliesGlobally:!1,lang:"en",lgpdAppliesGlobally:!1,perPurposeConsent:!0,siteId:1717776,whitelabel:!1,cookiePolicyId:61211749,banner:{acceptButtonDisplay:!0,acceptButtonColor:"#0C48A4",backgroundColor:"#202A3E",closeButtonRejects:!0,customizeButtonCaptionColor:"#CDD0D6",customizeButtonColor:"transparent",customizeButtonDisplay:!0,explicitWithdrawal:!0,listPurposes:!0,linksColor:"#FFFFFF",position:"float-bottom-right",rejectButtonColor:"#CDD0D6",rejectButtonCaptionColor:"#515151",rejectButtonDisplay:!0,showPurposesToggles:!0,textColor:"#CDD0D6",content:"We use cookies to improve your experience and for marketing. Read our <a href='https://www.iubenda.com/privacy-policy/61211749/cookie-policy' target='_blank' style='color:#fff!important'>cookie policy</a> or manage cookies.",customizeButtonCaption:"Manage cookies"}}</script>
-<script type=text/javascript src=//cdn.iubenda.com/cs/gpp/stub.js></script>
-<script type=text/javascript src=//cdn.iubenda.com/cs/iubenda_cs.js charset=UTF-8 async></script>
-</header>
-<div class=bg-noise></div>
-<main id=main data-page-id=home>
-<section class=hero-section id=hero>
-<div class=hero-background>
-<div class=bg-ellipse1>
-<img data-src=/assets/img/Ellipse1.ee547e.png class=lazy data-load-priority=5 alt="">
-</div>
-<div class=bg-ellipse2>
-<img data-src=/assets/img/Ellipse2.6ad222.png class=lazy data-load-priority=5 alt="">
-</div>
-<div class=bg-circles>
-<picture>
-<source data-srcset=/assets/img/bgCircles-tablet1.5742b5.svg media="(max-width: 1024px)">
-<source data-srcset=/assets/img/bgCircles-desktop1.813090.svg media="(min-width: 1025px)">
-<img class=lazy data-load-priority=0 alt=circles>
-</picture>
-</div>
-</div>
-<div id=banner-mobile>
-<a class=desc-2 href=https://pareto.credit/ target=_blank>Idle is now Pareto – the credit coordination protocol</a>
-</div>
-<div class=container>
-<div class=hero-text>
-<div class=text-block>
-<h1 class=title-h1><span class=phrase-1>Your Unique</span> <span class=phrase-2>Edge For</span><div class=second-row><span class=txt-rotate data-period=3000 data-rotate='[ "On-chain", "Optimized", "Risk-adjusted", "Institutional", "Leveraged", "Sustainable" ]'></span><span class=static>Yields</span></div></h1>
-</div>
-</div>
-<div class=slider-container>
-<div class=splide>
-<div class="splide__arrows nav-anim-js">
-<button class="splide__arrow splide__arrow--prev">
-<svg fill=none height=16 viewBox="0 0 10 16" width=10 xmlns=http://www.w3.org/2000/svg><path clip-rule=evenodd d="m9.15 13.565-1.333 1.333L.813 7.895 7.817.89 9.15 2.224l-5.67 5.67z" fill=#202835 fill-rule=evenodd /></svg>
-</button>
-<button class="splide__arrow splide__arrow--next">
-<svg fill=none height=16 viewBox="0 0 10 16" width=10 xmlns=http://www.w3.org/2000/svg><path clip-rule=evenodd d="m.85 13.565 1.333 1.333 7.004-7.003L2.183.89.85 2.224l5.67 5.67z" fill=#202835 fill-rule=evenodd /></svg>
-</button>
-</div>
-<div class=splide__track>
-<div class="splide__list vaults-container">
-<div class=splide__slide>
-<a class=vault__card href=https://app.idle.finance/#/earn target=_blank>
-<div class=vault__header>
-<div class=vault__logo>
-<img class=logo src=https://app.idle.finance/images/borrowers/fasanara.svg>
-</div>
-<div class=title>
-<h2 class=title-h4>Fasanara Investments</h2>
-<p class=desc-3>Institutional Credit</p>
-</div>
-</div>
-<div class=vault__performance>
-<p class=desc-3>Up to</p>
-<p class=title-h3>22.7<small>%</small> <span class=text-gray>APY</span></p>
-</div>
-<div class=vault__footer>
-<div class=footer-left>
-<div class=tvl>
-<p class=subtitle-3>$4,598,472</p>
-<p class=subtitle-3>TVL</p>
-</div>
-<div class=rounded-gray>
-<div class="tokens logos"><img class=logo src=https://raw.githubusercontent.com/Idle-Labs/idle-landing/master/app/assets/img/tokens/USDT.svg><img class="logo ml" src=https://raw.githubusercontent.com/Idle-Labs/idle-landing/master/app/assets/img/tokens/USDC.svg></div>
-</div>
-</div>
-<div class=footer-right>
-<button class=splide__arrow>
-<svg stroke=currentColor fill=none stroke-width=0 viewBox="0 0 24 24" height=200 width=200 xmlns=http://www.w3.org/2000/svg><path d="m15.038 6.343-1.411 1.418 3.27 3.255-13.605.013.002 2 13.568-.013-3.215 3.23 1.417 1.41 5.644-5.67-5.67-5.643z" fill=currentColor stroke=none /></svg>
-</button>
-</div>
-</div>
-</a>
-</div>
-<div class=splide__slide>
-<a class=vault__card href=https://app.idle.finance/#/earn target=_blank>
-<div class=vault__header>
-<div class=vault__logo>
-<img class=logo src=https://app.idle.finance/images/protocols/ethena.svg>
-</div>
-<div class=title>
-<h2 class=title-h4>Ethena</h2>
-<p class=desc-3>Diversified Basis Yield</p>
-</div>
-</div>
-<div class=vault__performance>
-<p class=desc-3>Up to</p>
-<p class=title-h3>43.8<small>%</small> <span class=text-gray>APY</span></p>
-</div>
-<div class=vault__footer>
-<div class=footer-left>
-<div class=tvl>
-<p class=subtitle-3>$913,373</p>
-<p class=subtitle-3>TVL</p>
-</div>
-<div class=rounded-gray>
-<div class="tokens logos"><img class=logo src=https://raw.githubusercontent.com/Idle-Labs/idle-landing/master/app/assets/img/tokens/USDE.svg></div>
-</div>
-</div>
-<div class=footer-right>
-<button class=splide__arrow>
-<svg stroke=currentColor fill=none stroke-width=0 viewBox="0 0 24 24" height=200 width=200 xmlns=http://www.w3.org/2000/svg><path d="m15.038 6.343-1.411 1.418 3.27 3.255-13.605.013.002 2 13.568-.013-3.215 3.23 1.417 1.41 5.644-5.67-5.67-5.643z" fill=currentColor stroke=none /></svg>
-</button>
-</div>
-</div>
-</a>
-</div>
-<div class=splide__slide>
-<a class=vault__card href=https://app.idle.finance/#/earn target=_blank>
-<div class=vault__header>
-<div class=vault__logo><img class=logo src=https://app.idle.finance/images/protocols/instadapp.png></div>
-<div class=title>
-<h2 class=title-h4>Instadapp</h2>
-<p class=desc-3>Leveraged staking</p>
-</div>
-</div>
-<div class=vault__performance>
-<p class=desc-3>Up to</p>
-<p class=title-h3>7.8<small>%</small> <span class=text-gray>APY</span></p>
-</div>
-<div class=vault__footer>
-<div class=footer-left>
-<div class=tvl>
-<p class=subtitle-3>$298,138</p>
-<p class=subtitle-3>TVL</p>
-</div>
-<div class=rounded-gray>
-<div class="tokens logos"><img class=logo src=https://raw.githubusercontent.com/Idle-Labs/idle-landing/master/app/assets/img/tokens/STETH.svg></div>
-</div>
-</div>
-<div class=footer-right>
-<button class=splide__arrow>
-<svg stroke=currentColor fill=none stroke-width=0 viewBox="0 0 24 24" height=200 width=200 xmlns=http://www.w3.org/2000/svg><path d="m15.038 6.343-1.411 1.418 3.27 3.255-13.605.013.002 2 13.568-.013-3.215 3.23 1.417 1.41 5.644-5.67-5.67-5.643z" fill=currentColor stroke=none /></svg>
-</button>
-</div>
-</div>
-</a>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class=hero__footer>
-<div class=footer__investors>
-<p class=subtitle-2>Trusted by</p>
-<div class=investors__logos>
-<a class=investor__logo href=https://consensys.net target=_blank rel="nofollow noopener noreferrer" aria-label=https://consensys.net>
-<img data-src=/assets/img/consensys-hero.6cab83.svg class=lazy data-load-priority=3 alt="">
-</a>
-<a class=investor__logo href=https://www.gumi-cryptos.com target=_blank rel="nofollow noopener noreferrer" aria-label=https://www.gumi-cryptos.com>
-<img data-src=/assets/img/gumi-hero.c9fa4b.svg class=lazy data-load-priority=3 alt="">
-</a>
-<a class=investor__logo href=https://www.fasanara.com target=_blank rel="nofollow noopener noreferrer" aria-label=https://www.fasanara.com>
-<img data-src=/assets/img/fasanara-hero.595a36.svg class=lazy data-load-priority=3 alt="">
-</a>
-<a class=investor__logo href=https://www.greenfield.one target=_blank rel="nofollow noopener noreferrer" aria-label=https://www.greenfield.one>
-<img data-src=/assets/img/greenfield-hero.7032ab.svg class=lazy data-load-priority=3 alt="">
-</a>
-<a class=investor__logo href=https://rockawayx.com target=_blank rel="nofollow noopener noreferrer" aria-label=https://rockawayx.com>
-<img data-src=/assets/img/rockawayx-hero.e3f2d2.svg class=lazy data-load-priority=3 alt="">
-</a>
-</div>
-</div>
-<div class=footer__stats>
-<div class=stats__value>
-<p class=subtitle-2>Current TVL</p>
-<h3 id=total-locked-value class=title-h3>-</h3>
-</div>
-<div class=stats__value>
-<p class=subtitle-2>Generated Yield</p>
-<h3 id=total-yield-generated class=title-h3>-</h3>
-</div>
-</div>
-</div>
-</section>
-<section class=protocols-section id=protocols>
-<div class=protocols-background>
-<div class=bg-ellipse1>
-<img data-src=/assets/img/Ellipse5.599df2.png class=lazy data-load-priority=5 alt="">
-</div>
-<div class=bg-ellipse2>
-<img data-src=/assets/img/Ellipse6.1344e9.png class=lazy data-load-priority=5 alt="">
-</div>
-</div>
-<div class=container>
-<div class=text-block>
-<h2 class="title-h2 anim-item-js">An ecosystem full of yield</h2>
-</div>
-<div id=filters-container class=filters>
-<a class="filters__tag label-2 active" data-id=yield-sources href=javascript:void(0) aria-label="Yield sources">
-Yield sources
-</a>
-<a class="filters__tag label-2" data-id=investors href=javascript:void(0) aria-label=Investors>
-Investors
-</a>
-<a class="filters__tag label-2" data-id=chains href=javascript:void(0) aria-label="Supported chains">
-Supported chains
-</a>
-</div>
-<div id=protocols-yield-sources class="container protocols">
-<a class=protocols__logo href=https://lido.fi target=_blank rel="nofollow noopener noreferrer" aria-label=https://lido.fi>
-<div class=logo>
-<img data-src=/assets/img/lido-full.39a7d2.svg class=lazy data-load-priority=3 alt="">
-</div>
-</a>
-<a class=protocols__logo href=https://compound.finance target=_blank rel="nofollow noopener noreferrer" aria-label=https://compound.finance>
-<div class=logo>
-<img data-src=/assets/img/compound-full.2c8111.svg class=lazy data-load-priority=3 alt="">
-</div>
-</a>
-<a class=protocols__logo href=https://aave.com target=_blank rel="nofollow noopener noreferrer" aria-label=https://aave.com>
-<div class=logo>
-<img data-src=/assets/img/aave-full.07f819.svg class=lazy data-load-priority=3 alt="">
-</div>
-</a>
-<a class=protocols__logo href=https://morpho.org target=_blank rel="nofollow noopener noreferrer" aria-label=https://morpho.org>
-<div class=logo>
-<img data-src=/assets/img/morpho-full.9a3fe4.svg class=lazy data-load-priority=3 alt="">
-</div>
-</a>
-<a class=protocols__logo href=https://clearpool.finance target=_blank rel="nofollow noopener noreferrer" aria-label=https://clearpool.finance>
-<div class=logo>
-<img data-src=/assets/img/clearpool-full.6b7efa.svg class=lazy data-load-priority=3 alt="">
-</div>
-</a>
-</div>
-<div id=protocols-investors class="container protocols">
-<a class=protocols__logo href=https://consensys.net target=_blank rel="nofollow noopener noreferrer" aria-label=https://consensys.net>
-<div class=logo>
-<img data-src=/assets/img/consensys-desktop.5c7df7.svg class=lazy data-load-priority=3 alt="">
-</div>
-</a>
-<a class=protocols__logo href=https://www.gumi-cryptos.com target=_blank rel="nofollow noopener noreferrer" aria-label=https://www.gumi-cryptos.com>
-<div class=logo>
-<img data-src=/assets/img/gumi-desktop.fe136a.png class=lazy data-load-priority=3 alt="">
-</div>
-</a>
-<a class=protocols__logo href=https://www.greenfield.one target=_blank rel="nofollow noopener noreferrer" aria-label=https://www.greenfield.one>
-<div class=logo>
-<img data-src=/assets/img/green-desktop.613a0a.svg class=lazy data-load-priority=3 alt="">
-</div>
-</a>
-<a class=protocols__logo href=https://www.longhash.vc target=_blank rel="nofollow noopener noreferrer" aria-label=https://www.longhash.vc>
-<div class=logo>
-<img data-src=/assets/img/longhash-desktop.776512.png class=lazy data-load-priority=3 alt="">
-</div>
-</a>
-<a class=protocols__logo href=https://www.thelao.io target=_blank rel="nofollow noopener noreferrer" aria-label=https://www.thelao.io>
-<div class=logo>
-<img data-src=/assets/img/lao-desktop.e08eec.png class=lazy data-load-priority=3 alt="">
-</div>
-</a>
-<a class=protocols__logo href=https://www.fasanara.com target=_blank rel="nofollow noopener noreferrer" aria-label=https://www.fasanara.com>
-<div class=logo>
-<img data-src=/assets/img/fasanara-desktop.580800.svg class=lazy data-load-priority=3 alt="">
-</div>
-</a>
-</div>
-<div id=protocols-chains class="container protocols">
-<a class=protocols__logo href=https://ethereum.org target=_blank rel="nofollow noopener noreferrer" aria-label=https://ethereum.org>
-<div class=logo>
-<img data-src=/assets/img/ethereum-white.1ed386.svg class=lazy data-load-priority=3 alt="">
-</div>
-</a>
-<a class=protocols__logo href=https://polygon.technology target=_blank rel="nofollow noopener noreferrer" aria-label=https://polygon.technology>
-<div class=logo>
-<img data-src=/assets/img/polygon.6efe9b.svg class=lazy data-load-priority=3 alt="">
-</div>
-</a>
-<a class=protocols__logo href=https://www.optimism.io target=_blank rel="nofollow noopener noreferrer" aria-label=https://www.optimism.io>
-<div class=logo>
-<img data-src=/assets/img/optimism.515d3a.svg class=lazy data-load-priority=3 alt="">
-</div>
-</a>
-<a class=protocols__logo href=https://arbitrum.io target=_blank rel="nofollow noopener noreferrer" aria-label=https://arbitrum.io>
-<div class=logo>
-<img data-src=/assets/img/arbitrum-white.9870f8.svg class=lazy data-load-priority=3 alt="">
-</div>
-</a>
-</div>
-</div>
-</section>
-<section class=security-section id=security>
-<div class=security-background>
-<div class=bg-circles>
-<picture>
-<source data-srcset=/assets/img/bgCircles-tablet3.54707b.svg media="(max-width: 1024px)">
-<source data-srcset=/assets/img/bgCircles-desktop3.d6ea7a.svg media="(min-width: 1025px)">
-<img class=lazy data-load-priority=5 alt="">
-</picture>
-</div>
-<div class=bg-ellipse>
-<img data-src=/assets/img/Ellipse4.b4c1ed.png class=lazy data-load-priority=5 alt="">
-</div>
-</div>
-<div class=container>
-<div class=text-block>
-<div class=subtitle-anim-js></div>
-<h2 class="title-h2 title-anim-js">Your assets, secured</h2>
-<p class="desc-2 desc-anim-js">One of the longest-running and battle-tested DeFi protocol, going strong since 2019</p>
-</div>
-<div class=card-block>
-<div class="card left-card card-anim-js">
-<div class=card__bg></div>
-<div class=card-text>
-<h2 class=title-h2>Security audits</h2>
-<p class=desc-2>Performed by world-leading security companies</p>
-</div>
-<div class=audits>
-<span class="audits__subtitle subtitle-2">Security reports:</span>
-<ul class=audits__list>
-<li class=audits__item>
-<a href=https://certificate.quantstamp.com/full/idle-finance class=audits__link target=_blank aria-label="Protocol audit"></a>
-<div class="audits__logo logo-lottie lazy" data-lottie-path=../../../assets/lottie/icons/security/icon1/lottie.json data-load-priority=2>
-</div>
-<div class=audits__text>
-<span class="audits__data subtitle-4">December 2019 - April 2021</span>
-<h3 class=title-h4>Protocol audit</h3>
-<span class="audits__by subtitle-4">by Quantstamp</span>
-</div>
-<div class=audits__arrow>
-<svg fill=none height=16 viewBox="0 0 12 16" width=12 xmlns=http://www.w3.org/2000/svg><path clip-rule=evenodd d="M2.828 13.641 4 14.813l5.656-5.657L4 3.5 2.828 4.671l4.485 4.485z" fill=#fff fill-rule=evenodd /></svg>
-</div>
-</li>
-<li class=audits__item>
-<a href=https://certificate.quantstamp.com/full/idle-goverance class=audits__link target=_blank aria-label="Governance audit"></a>
-<div class="audits__logo logo-lottie lazy" data-lottie-path=../../../assets/lottie/icons/security/icon2/lottie.json data-load-priority=2>
-</div>
-<div class=audits__text>
-<span class="audits__data subtitle-4">November 2020</span>
-<h3 class=title-h4>Governance audit</h3>
-<span class="audits__by subtitle-4">by Quantstamp</span>
-</div>
-<div class=audits__arrow>
-<svg fill=none height=16 viewBox="0 0 12 16" width=12 xmlns=http://www.w3.org/2000/svg><path clip-rule=evenodd d="M2.828 13.641 4 14.813l5.656-5.657L4 3.5 2.828 4.671l4.485 4.485z" fill=#fff fill-rule=evenodd /></svg>
-</div>
-</li>
-<li class=audits__item>
-<a href=https://docs.idle.finance/developers/security/audits class=audits__link target=_blank aria-label="Tranches audit"></a>
-<div class="audits__logo logo-lottie lazy" data-lottie-path=../../../assets/lottie/icons/security/icon3/lottie.json data-load-priority=2>
-</div>
-<div class=audits__text>
-<span class="audits__data subtitle-4">December 2021</span>
-<h3 class=title-h4>Tranches audit</h3>
-<span class="audits__by subtitle-4">by Certik and Consensys Diligence</span>
-</div>
-<div class=audits__arrow>
-<svg fill=none height=16 viewBox="0 0 12 16" width=12 xmlns=http://www.w3.org/2000/svg><path clip-rule=evenodd d="M2.828 13.641 4 14.813l5.656-5.657L4 3.5 2.828 4.671l4.485 4.485z" fill=#fff fill-rule=evenodd /></svg>
-</div>
-</li>
-</ul>
-<div class=audits__info>
-<div class=tooltip>
-<div class=tooltip__icon>
-<svg fill=none height=9 viewBox="0 0 9 9" width=9 xmlns=http://www.w3.org/2000/svg><circle cx=4.5 cy=4.5 fill=#fff opacity=.2 r=4.5 /><g fill=#fefefe><path d="M3.861 3.857h1.286v3.215H3.861zM3.862 1.93h1.286v1.286H3.862z"/></g></svg>
-</div>
-<div class=tooltip__dropdown>
-<div class=tooltip__info>
-<p class=desc-3>Minimum standard requirements needed to implement a new yield source or an asset in Idle protocol include meeting the safety criteria in terms of due diligence, audits & performance of the protocol</p>
-<a href=https://docs.idle.finance/developers/security/integration-standard-requirements class=tooltip__link target=_blank>
-Security guidelines
-<svg fill=none height=11 viewBox="0 0 9 11" width=9 xmlns=http://www.w3.org/2000/svg><path clip-rule=evenodd d="m2.073 9.287.86.86L7.08 5.998 2.933 1.85l-.86.86 3.29 3.288z" fill=#04107a fill-rule=evenodd /></svg>
-</a>
-</div>
-</div>
-</div>
-<span class=subtitle-2>Idle also follows strict integration guidelines</span>
-</div>
-</div>
-</div>
-<div class="card right-card card-anim-js">
-<div class=card__bg></div>
-<h2 class=title-h2>Fortified by $100K bug bounty program</h2>
-<div class=card-logo>
-<picture>
-<source type=image/webp media="(max-width: 480px)" data-srcset=/assets/img/safe-mobile.dc6a67.webp>
-<source type=image/png media="(max-width: 480px)" data-srcset=/assets/img/safe-mobile.410a02.png>
-<source type=image/webp media="(min-width: 481px) and (max-width: 1024px)" data-srcset=/assets/img/safe-tablet.42c122.webp>
-<source type=image/png media="(min-width: 481px) and (max-width: 1024px)" data-srcset=/assets/img/safe-tablet.d81b2c.png>
-<source type=image/webp media="(min-width: 1025px)" data-srcset=/assets/img/safe-desktop.b0d668.webp>
-<source type=image/png media="(min-width: 1025px)" data-srcset=/assets/img/safe-desktop.256e67.png>
-<img src=# class=lazy data-load-priority=2 alt="Safe picture">
-</picture>
-</div>
-<div class=desc-large>Highest security standards mean audits alone are not enough. Find a smart contract bug or a security vulnerability and get rewarded</div>
-<div class=button>
-<a class="btn btn-main" href=https://immunefi.com/bounty/idlefinance/ target=_blank aria-label="Bounty details">
-<span class="btn-label btn-label-2">Bounty details</span>
-</a>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section class=players-section id=players>
-<div class=container>
-<div class=points>
-<div class="point text-block">
-<h2 class="text-block__title title-h3 title-anim-js">Ready to partner up?</h2>
-<div class="text-block__subtitle subtitle-anim-js">
-<span class=subtitle-1>Join our Partner Program<br>and get up to <a href=https://docs.idle.finance/products/get-involved target=_blank>50% fee share</a></span>
-</div>
-</div>
-<div class=point>
-<div class="point__logo card-icon-anim-js logo-lottie lazy" data-lottie-path=../../../assets/lottie/icons/players/icon1/lottie.json data-load-priority=3>
-</div>
-<div class="point__title card-title-anim-js">
-<h4 class=title-h4>DeFi<br>integrators</h4>
-</div>
-<div class="point__desc card-desc-anim-js">
-<p class=desc-3>Avoid the need to integrate multiple yield sources, and achieve the best risk adjusted yield with just one integration, powered by ERC-4626.</p>
-</div>
-<div class="buttons-block card-desc-anim-js">
-<div class="button anim-item-js">
-<a class="btn btn-main" href="https://idlefinance.typeform.com/to/PUC7nO?typeform-source=docs.idle.finance" target=_blank rel="nofollow noopener noreferrer" aria-label=Join>
-<span class="btn-label btn-label-2">Join</span>
-</a>
-</div>
-<div class="button anim-item-js">
-<a class="btn btn-arrow" href=https://docs.idle.finance/products/get-involved/integrators-program target=_blank rel="nofollow noopener noreferrer" aria-label="Learn more">
-<span class="btn-label btn-label-2">Learn more</span>
-<div class=btn-icon>
-<div class=btn-icon__image>
-<svg fill=none height=16 viewBox="0 0 12 16" width=12 xmlns=http://www.w3.org/2000/svg><path clip-rule=evenodd d="M2.828 13.641 4 14.813l5.656-5.657L4 3.5 2.828 4.671l4.485 4.485z" fill=#fff fill-rule=evenodd /></svg>
-</div>
-</div>
-</a>
-</div>
-</div>
-</div>
-<div class=point>
-<div class="point__logo card-icon-anim-js logo-lottie lazy" data-lottie-path=../../../assets/lottie/icons/players/icon2/lottie.json data-load-priority=3>
-</div>
-<div class="point__title card-title-anim-js">
-<h4 class=title-h4>Institutions and<br>Organizations</h4>
-</div>
-<div class="point__desc card-desc-anim-js">
-<p class=desc-3>From DAOs to institutions, Idle DAO provides yield optimization and risk diversification solutions for any treasury manager.</p>
-</div>
-<div class="buttons-block card-desc-anim-js">
-<div class="button anim-item-js">
-<a class="btn btn-main" href="https://idlefinance.typeform.com/to/Bumd4UjV?typeform-source=docs.idle.finance" target=_blank rel="nofollow noopener noreferrer" aria-label=Join>
-<span class="btn-label btn-label-2">Join</span>
-</a>
-</div>
-<div class="button anim-item-js">
-<a class="btn btn-arrow" href=https://docs.idle.finance/products/get-involved/institutions-program target=_blank rel="nofollow noopener noreferrer" aria-label="Learn more">
-<span class="btn-label btn-label-2">Learn more</span>
-<div class=btn-icon>
-<div class=btn-icon__image>
-<svg fill=none height=16 viewBox="0 0 12 16" width=12 xmlns=http://www.w3.org/2000/svg><path clip-rule=evenodd d="M2.828 13.641 4 14.813l5.656-5.657L4 3.5 2.828 4.671l4.485 4.485z" fill=#fff fill-rule=evenodd /></svg>
-</div>
-</div>
-</a>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section class=community-section id=community>
-<div class=community-background>
-<div class=bg-ellipse>
-<img data-src=/assets/img/Ellipse9.4ed048.png class=lazy data-load-priority=5 alt="">
-</div>
-</div>
-<div class=container>
-<div class=text-block>
-<h2 class="title-h2 anim-item-js">Governance and community</h2>
-<p class="desc-2 anim-item-js">Idle is a fully decentralized, community-governed protocol</p>
-</div>
-<div class=values-block>
-<div class=value>
-<h2 class="value__title value-1 anim-item-js">3.7K</h2>
-<div class="value__subtitle anim-item-js"><span class=subtitle-2>Token holders</span></div>
-</div>
-<div class=value>
-<h2 class="value__title value-1 anim-item-js">3.6M</h2>
-<div class="value__subtitle anim-item-js"><span class=subtitle-2>Votes delegated</span></div>
-</div>
-<div class=value>
-<h2 class="value__title value-1 anim-item-js">146</h2>
-<div class="value__subtitle anim-item-js"><span class=subtitle-2>Delegated addresses</span></div>
-</div>
-<div class=value>
-<h2 class="value__title value-1 anim-item-js">23</h2>
-<div class="value__subtitle anim-item-js"><span class=subtitle-2>Proposals</span></div>
-</div>
-</div>
-<div class=buttons-block>
-<a class="btn btn-border anim-item-js" href=https://gov.idle.finance target=_blank aria-label="Visit Forum">
-<span class="btn-label btn-label-2">Visit Forum</span>
-</a>
-<a class="btn btn-main anim-item-js" href=https://www.tally.xyz/gov/idle target=_blank aria-label="Enter Governance">
-<span class="btn-label btn-label-2">Enter Governance</span>
-</a>
-</div>
-</div>
-</section>
-</main>
-<div class=scroll-top-button>
-<div class=scroll-top-button__icon>
-<svg width=16 height=16 viewBox="0 0 16 16" fill=none xmlns=http://www.w3.org/2000/svg><path fill-rule=evenodd clip-rule=evenodd d="m13.565 9.15 1.333-1.333L7.895.813.89 7.817 2.224 9.15l5.67-5.67 5.671 5.67z" fill=#202835 /><path d="M8 2v13" stroke=#202835 stroke-width=1.9 /></svg>
-</div>
-</div>
-<footer class=footer>
-<div class=footer-background>
-<div class=bg-ellipse1>
-<picture>
-<source data-srcset=/assets/img/Ellipse10-mobile.5c9f70.png media="(max-width: 1024px)">
-<source data-srcset=/assets/img/Ellipse10.dc0798.png media="(min-width: 1025px)">
-<img class=lazy data-load-priority=5 alt="">
-</picture>
-</div>
-<div class=bg-ellipse2>
-<picture>
-<source data-srcset=/assets/img/Ellipse11-mobile.f8ee05.png media="(max-width: 1024px)">
-<source data-srcset=/assets/img/Ellipse11.728b00.png media="(min-width: 1025px)">
-<img class=lazy data-load-priority=5 alt="">
-</picture>
-</div>
-</div>
-<div class=footer__bg></div>
-<div class=container>
-<div class=left-wrap>
-<div class=logo>
-<svg width=75 height=35 viewBox="0 0 75 35" fill=none xmlns=http://www.w3.org/2000/svg><path fill-rule=evenodd clip-rule=evenodd d="M9.556 2.333v23.915H0V8.13l9.556-5.798zM11.467 32.093V8.033h9.557V26.297l-9.557 5.797z" fill=#fff /><path d="M31.561 10.839h3.058v15.459H31.56v-15.46z" fill=#fff /><path d="M31.561 10.839h3.058v15.459H31.56v-15.46zM51.937 18.52c0 4.27-3.449 7.732-7.703 7.732-4.254 0-7.702-3.462-7.702-7.732 0-4.271 3.449-7.733 7.702-7.733 4.254 0 7.703 3.462 7.703 7.732zm-12.324 0c0 2.562 2.07 4.639 4.621 4.639 2.553 0 4.622-2.077 4.622-4.64 0-2.562-2.07-4.639-4.622-4.639s-4.621 2.077-4.621 4.64z" fill=#fff /><path d="M48.856 6.31h3.08v20.027h-3.08V6.31zM53.807 6.227h3.081v20.027h-3.08V6.227zM74.06 19.77a7.852 7.852 0 0 0-1.151-5.44 7.703 7.703 0 0 0-4.451-3.274 7.62 7.62 0 0 0-5.475.57 7.752 7.752 0 0 0-3.699 4.12 7.863 7.863 0 0 0-.032 5.564 7.755 7.755 0 0 0 3.651 4.164 7.62 7.62 0 0 0 5.468.633 7.699 7.699 0 0 0 4.489-3.22l-2.562-1.727a4.62 4.62 0 0 1-2.693 1.933 4.572 4.572 0 0 1-3.28-.38 4.653 4.653 0 0 1-2.192-2.499 4.718 4.718 0 0 1 .02-3.339 4.65 4.65 0 0 1 2.22-2.472 4.572 4.572 0 0 1 3.284-.341c1.1.3 2.05.998 2.67 1.964.62.965.867 2.128.691 3.265l3.042.48z" fill=#fff /><path d="M60.24 17.074h13.617l.192 2.694h-13.81v-2.694z" fill=#fff /></svg>
-</div>
-<form class=newsletter-form method=POST action=https://dev.lapisgroup.it/idle/newsletter.php onsubmit=return!1>
-<div class="email email-desktop email-container">
-<div class=email__input>
-<input class=email-input type=email placeholder="Enter your e-mail" required>
-<button type=submit class="btn btn-main" href=# aria-label="Get Updates">
-<span class="btn-label btn-label-2">Get Updates</span>
-</button>
-</div>
-<span class=subtitle-2>By opting-in you agree to our <a href=/privacy-policy target=_blank>privacy policy</a></span>
-</div>
-</form>
-<form class=newsletter-form method=POST action=https://dev.lapisgroup.it/idle/newsletter.php onsubmit=return!1>
-<div class="email email-tablet email-container">
-<div class=email__input>
-<input class=email-input type=email placeholder="Enter your e-mail" required>
-<button type=submit class="btn btn-main" href=# target=_blank aria-label="Get Updates">
-<span class="btn-label btn-label-2">Get Updates</span>
-</button>
-</div>
-<span class=subtitle-2>By opting-in you agree to our <a href=/privacy-policy target=_blank>privacy policy</a></span>
-</div>
-</form>
-<form class=newsletter-form method=POST action=https://dev.lapisgroup.it/idle/newsletter.php onsubmit=return!1>
-<div class="email email-mobile email-container">
-<div class=email__input>
-<input class=email-input type=email placeholder="Enter your e-mail" required>
-</div>
-<button type=submit class="btn btn-main" href=# aria-label="Get Updates">
-<span class="btn-label btn-label-2">Get Updates</span>
-</button>
-<span class=subtitle-2>By opting-in you agree to our <a href=/privacy-policy target=_blank>privacy policy</a></span>
-</div>
-</form>
-</div>
-<div class=right-wrap>
-<div class=navigation>
-<ul class="navigation__list main">
-<li class="navigation__header label-3">About</li>
-<li class=navigation__link>
-<a class=label-2 target=_blank href=https://docs.idle.finance/products/introduction>Products</a>
-</li>
-<li class=navigation__link>
-<a class=label-2 target=_blank href=https://docs.idle.finance/other/brand-assets>Brand assets</a>
-</li>
-<li class=navigation__link>
-<a class=label-2 target=_blank href=https://app.idle.finance/#/stats>Analytics</a>
-</li>
-<li class=navigation__link>
-<a class=label-2 target=_blank href=https://docs.idle.finance/developers/security>Security</a>
-</li>
-</ul>
-<ul class="navigation__list about">
-<li class="navigation__header label-3">Governance</li>
-<li class=navigation__link>
-<a class=label-2 target=_blank href=https://www.tally.xyz/gov/idle>Dashboard</a>
-</li>
-<li class=navigation__link>
-<a class=label-2 target=_blank href=https://gov.idle.finance/ >Forum</a>
-</li>
-<li class=navigation__link>
-<a class=label-2 target=_blank href=https://snapshot.org/#/idlefinance.eth>Snapshot</a>
-</li>
-</ul>
-<ul class="navigation__list community">
-<li class="navigation__header label-3">Community</li>
-<li class=navigation__link>
-<a class=label-2 href=https://twitter.com/idlefinance target=_blank>Twitter</a>
-</li>
-<li class=navigation__link>
-<a class=label-2 href=https://t.me/idlefinance target=_blank>Telegram</a>
-</li>
-<li class=navigation__link>
-<a class=label-2 href=https://discord.gg/mpySAJp target=_blank>Discord</a>
-</li>
-<li class=navigation__link>
-<a class=label-2 href=https://www.linkedin.com/company/idlefinance target=_blank>Linkedin</a>
-</li>
-<li class=navigation__link>
-<a class=label-2 href=https://medium.com/idle-finance target=_blank>Medium</a>
-</li>
-</ul>
-<ul class="navigation__list developers">
-<li class="navigation__header label-3">Resources</li>
-<li class=navigation__link>
-<a class=label-2 href=https://docs.idle.finance/ target=_blank>Documentation</a>
-</li>
-<li class=navigation__link>
-<a class=label-2 href=https://github.com/Idle-Finance/ target=_blank>GitHub</a>
-</li>
-<li class=navigation__link>
-<a class=label-2 href=/risks-disclosure-statement target=_self>Risks Disclosure</a>
-</li>
-<li class=navigation__link>
-<a class=label-2 href=/legal-notice target=_self>Legal Notice</a>
-</li>
-<li class=navigation__link>
-<a class=label-2 href=/restricted-persons target=_self>Restricted Persons</a>
-</li>
-</ul>
-</div>
-</div>
-</div>
-<div class="container copyright">
-<p class="desc-2 copyright">© 2025 Idle DAO LLC</p>
-<li class=navigation__link>
-<a class=label-2 href=https://ipfs.idle.finance target=_blank>IPFS App</a>
-</li>
-<li class=navigation__link>
-<a class=label-2 href=/terms-of-service target=_self>Terms of Service</a>
-</li>
-<li class=navigation__link>
-<a class=label-2 href=/privacy-policy target=_self>Privacy Policy</a>
-</li>
-<li class=navigation__link>
-<a class=label-2 href=https://www.iubenda.com/privacy-policy/61211749/cookie-policy target=_blank>Cookie Policy</a>
-</li>
-</div>
-</footer>
-<div id=mobile-menu class="mobile-menu s-visible">
-<div class=bg-noise></div>
-<div class=mobile-menu-background>
-<div class=bg-ellipse>
-<img data-src=/assets/img/Ellipse3.d7a1c0.png class=lazy data-load-priority=0 alt="">
-</div>
-</div>
-<div class=mobile-menu__header>
-<a class=logo href=# aria-label="Idle finance">
-<svg width=75 height=35 viewBox="0 0 75 35" fill=none xmlns=http://www.w3.org/2000/svg><path fill-rule=evenodd clip-rule=evenodd d="M9.556 2.333v23.915H0V8.13l9.556-5.798zM11.467 32.093V8.033h9.557V26.297l-9.557 5.797z" fill=#fff /><path d="M31.561 10.839h3.058v15.459H31.56v-15.46z" fill=#fff /><path d="M31.561 10.839h3.058v15.459H31.56v-15.46zM51.937 18.52c0 4.27-3.449 7.732-7.703 7.732-4.254 0-7.702-3.462-7.702-7.732 0-4.271 3.449-7.733 7.702-7.733 4.254 0 7.703 3.462 7.703 7.732zm-12.324 0c0 2.562 2.07 4.639 4.621 4.639 2.553 0 4.622-2.077 4.622-4.64 0-2.562-2.07-4.639-4.622-4.639s-4.621 2.077-4.621 4.64z" fill=#fff /><path d="M48.856 6.31h3.08v20.027h-3.08V6.31zM53.807 6.227h3.081v20.027h-3.08V6.227zM74.06 19.77a7.852 7.852 0 0 0-1.151-5.44 7.703 7.703 0 0 0-4.451-3.274 7.62 7.62 0 0 0-5.475.57 7.752 7.752 0 0 0-3.699 4.12 7.863 7.863 0 0 0-.032 5.564 7.755 7.755 0 0 0 3.651 4.164 7.62 7.62 0 0 0 5.468.633 7.699 7.699 0 0 0 4.489-3.22l-2.562-1.727a4.62 4.62 0 0 1-2.693 1.933 4.572 4.572 0 0 1-3.28-.38 4.653 4.653 0 0 1-2.192-2.499 4.718 4.718 0 0 1 .02-3.339 4.65 4.65 0 0 1 2.22-2.472 4.572 4.572 0 0 1 3.284-.341c1.1.3 2.05.998 2.67 1.964.62.965.867 2.128.691 3.265l3.042.48z" fill=#fff /><path d="M60.24 17.074h13.617l.192 2.694h-13.81v-2.694z" fill=#fff /></svg>
-</a>
-<div class=mobile-menu-button>
-<div class=close-btn></div>
-</div>
-</div>
-<div class=mobile-menu__content>
-<div class=navigation>
-<div class=navigation__link>
-<a class="navigation__link-text label-1" href=https://app.idle.finance/#/stats target=_blank>
-Analytics
-</a>
-</div>
-<div class=navigation__link>
-<a class="navigation__link-text label-1" href=https://docs.idle.finance/ target=_blank>
-Docs
-</a>
-</div>
-<div class=navigation__link>
-<div class="navigation__link-text label-1 anchor-item" data-anchor=community href="">
-Governance
-</div>
-</div>
-<div class=navigation__link>
-<a class="navigation__link-text label-1" href=https://docs.idle.finance/developers/security target=_blank>
-Security
-</a>
-</div>
-</div>
-<div class=button>
-<a class="btn btn-main" href=https://app.idle.finance/ target=_blank aria-label="Enter App">
-<span class="btn-label btn-label-1">Enter App</span>
-</a>
-</div>
-</div>
-</div>
-<style id=css-variable-test-style>html{--css-variable-test-val:1}#css-variable-test-el{display:none;opacity:var(--css-variable-test-val)}</style>
-<span id=css-variable-test-el></span>
-<script id=css-variable-test>"use strict";window.supportsCssVars=function(){var t=document.getElementById("css-variable-test-el");if(t)return"1"===window.getComputedStyle(t,null).opacity}()</script>
-<script id=not-supported-fn>"use strict";var nsl=!1;window.loadNotSupported=function(){if(!nsl){nsl=!0;var e=document.querySelector("body");e.querySelectorAll("main, header, footer, #mobile-menu, #preloader").forEach((function(e){e.parentNode.removeChild(e)})),e.style.cursor="default";var o=document.createElement("main");e.insertBefore(o,e.firstChild).classList.add("ie__main"),function(e,o){var t=new XMLHttpRequest;t.onload=function(){o(this.responseText)},t.open("GET",e),t.send()}("/not-supported.html",(function(e){throw o.innerHTML=e,new Error("The browser is not supported. Follow links on the screen or contact site administrator.")}))}},["supportsCssVars"].forEach((function(e){window[e]||window.loadNotSupported()}))</script>
-<script nomodule id=not-supported>window.loadNotSupported()</script>
-<script type=module defer=defer src=/runtime~polyfills.362ec9.js></script>
-<script type=module defer=defer src=/594.f8a9fd.js></script>
-<script type=module defer=defer src=/polyfills.07b194.js></script>
-<script type=module defer=defer src=/477.1ead47.js></script>
-<script type=module defer=defer src=/387.9579c0.js></script>
-<script type=module defer=defer src=/24.defa14.js></script>
-<script type=module defer=defer src=/700.0ab51d.js></script>
-<script type=module defer=defer src=/home.f5a8c5.js></script>
-</body>
+    <title>Idle Finance: one of DeFi's first yield aggregators</title>
+    <meta name="description" content="Idle Finance put idle capital to work across DeFi lending protocols from 2019 to 2025. The products are no longer maintained, but every contract stays on-chain and every deposit can still be withdrawn. Idle is now Pareto." />
+    <meta property="og:title" content="Idle Finance: one of DeFi's first yield aggregators" />
+    <meta property="og:description" content="The story of Idle, from gas auctions to Pareto. Use the legacy app, read the docs, or recover funds directly from the contracts." />
+    <meta property="og:image" content="https://idle.finance/og-image.png" />
+    <meta property="og:url" content="https://idle.finance/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="module" crossorigin src="/assets/index-Cu9PoZGC.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/style-D1E1FgEU.css">
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap site-header__inner">
+        <a class="brand" href="/" aria-label="Idle Finance, home">
+          <img src="/assets/logos/logo-full-white.svg" alt="Idle" width="120" height="57" />
+        </a>
+        <nav class="nav" aria-label="Main">
+          <a href="/#story">Story</a>
+          <a class="nav__recover" href="/#recover">Recover funds</a>
+          <a data-guard href="https://docs.idle.finance/">Docs</a>
+          <a class="btn btn--primary btn--sm" href="https://app.idle.finance/">Legacy app</a>
+          <a class="nav__pareto" href="https://pareto.credit/">
+            <img src="/assets/logos/pareto-mark.svg" alt="" width="18" height="18" />
+            Now Pareto
+          </a>
+        </nav>
+      </div>
+    </header>
+
+
+    <main id="main">
+      <section class="hero">
+        <div class="hero__bg" aria-hidden="true">
+          <img class="hero__glow hero__glow--a" src="/assets/bg/Ellipse1.png" alt="" />
+          <img class="hero__glow hero__glow--b" src="/assets/bg/Ellipse2.png" alt="" />
+          <svg class="hero__rings" viewBox="0 0 1200 1200" fill="none">
+            <circle cx="300" cy="0" r="250" />
+            <circle cx="300" cy="0" r="480" />
+            <circle cx="300" cy="0" r="680" />
+            <circle cx="300" cy="0" r="880" />
+          </svg>
+          <div class="hero__noise"></div>
+        </div>
+        <div class="wrap hero__inner">
+          <div class="hero__text">
+            <h1 class="hero__title">
+              <span class="reveal" style="--i: 0">DeFi yield automation</span>
+              <span class="reveal" style="--i: 1">pioneers since 2019.</span>
+            </h1>
+            <p class="hero__lede reveal" style="--i: 3">
+              Idle was one of the first protocols to automate and optimize
+              on-chain yield,
+              automatically rebalancing funds between lending markets so no capital sat still.
+            </p>
+            <div class="hero__actions reveal" style="--i: 4">
+              <a class="btn btn--primary" href="https://app.idle.finance/">Open the legacy app</a>
+              <a data-guard class="btn" href="https://docs.idle.finance/">Read the docs</a>
+            </div>
+          </div>
+
+          <div class="donut reveal" style="--i: 3" aria-hidden="true">
+            <svg class="donut__svg" viewBox="0 0 200 200">
+              <circle class="donut__track" cx="100" cy="100" r="80" />
+              <circle class="donut__seg" cx="100" cy="100" r="80" />
+              <circle class="donut__seg" cx="100" cy="100" r="80" />
+              <circle class="donut__seg" cx="100" cy="100" r="80" />
+              <circle class="donut__seg" cx="100" cy="100" r="80" />
+            </svg>
+            <div class="donut__center">
+              <span class="donut__apy" data-apy>4.20%</span>
+              <span class="donut__label">Blended APY</span>
+            </div>
+            <ul class="donut__legend">
+              <li><i></i>Compound <b>45%</b></li>
+              <li><i></i>Aave <b>25%</b></li>
+              <li><i></i>Morpho <b>20%</b></li>
+              <li><i></i>Euler <b>10%</b></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="wrap">
+          <ul class="facts" aria-label="Status">
+            <li>
+              <strong>Strategies no longer maintained.</strong>
+              Vaults still earn yield, but strategies are no longer rebalanced or monitored.
+            </li>
+            <li>
+              <strong>Withdrawals always open.</strong>
+              Contracts are immutable. You can exit through the legacy app or straight from Etherscan.
+            </li>
+            <li>
+              <strong>The team is building Pareto.</strong>
+              Something new: credit infrastructure that brings institutional lending on-chain, at <a href="https://pareto.credit/">pareto.credit</a>.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="story" class="story" aria-labelledby="story-title">
+        <div class="wrap">
+          <h2 id="story-title" class="section-title">How Idle got here</h2>
+        </div>
+
+        <img class="story__pipes" src="/assets/illustrations/rebalance-tubes.webp" alt="" width="769" height="800" aria-hidden="true" />
+        <div class="wrap story__grid">
+          <div class="story__rail" aria-hidden="true">
+            <span class="story__year" data-year-display aria-hidden="true"></span>
+          </div>
+
+          <ol class="timeline">
+            <li class="timeline__fill" aria-hidden="true"></li>
+            <li class="event" data-year="2018">
+              <p class="event__when">2018 &ndash; 2019</p>
+              <h3>Racing for gas</h3>
+              <p>
+                Before Idle, the team ran arbitrage bots on Ethereum, outbidding other bots in priority
+                gas auctions to land trades first. This was the earliest form of what is now called
+                MEV, and the team&rsquo;s bots were part of the activity measured in the
+                <a href="https://arxiv.org/abs/1904.05234">Flash Boys 2.0</a> paper. Lending on Ethereum
+                was young: Compound had just launched and Aave, as people know it today, was more
+                than a year away.
+              </p>
+              <p>
+                Between trades, the capital sat idle. The question became how to make it work.
+              </p>
+              <p class="event__src">Source: <a href="https://arxiv.org/abs/1904.05234">Daian et al., Flash Boys 2.0 (2019)</a></p>
+            </li>
+
+            <li class="event" data-year="2019">
+              <p class="event__when">Summer 2019</p>
+              <h3>A hackathon idea</h3>
+              <p>
+                At the Gitcoin Beyond Blockchain Relay, in the Open Finance track, the team built a
+                contract that moves pooled funds to whichever lending protocol pays the best rate. The project was awarded among the winners, and the team
+                started to grow.
+              </p>
+              <p class="event__src">Source: <a href="https://medium.com/consensys-media/labs-spotlight-the-journey-from-hackathon-to-breakout-defi-startup-692297d407a4">Consensys Labs, Nov 2019</a></p>
+            </li>
+
+            <li class="event" data-year="2019">
+              <p class="event__when">August 2019</p>
+              <h3>Idle goes live</h3>
+              <p>
+                idleDAI launched on mainnet, routing deposits between Compound and Fulcrum behind a
+                guarded $30k cap. A single transaction rebalanced the whole pool to the best rate.
+                From November, Idle went through Tachyon, the Consensys Labs accelerator, and graduated
+                in February 2020.
+              </p>
+              <p class="event__src">Sources: <a href="https://www.theblock.co/news/defi/2020-11-17-defi-yield-idle-finance-seed-funding-84894">The Block</a>, <a href="https://medium.com/idle-finance/2020-in-review-a-year-full-of-yield-c296869c838d">Idle, 2020 in review</a></p>
+            </li>
+
+            <li class="event" data-year="2020">
+              <p class="event__when">February 2020</p>
+              <h3>Rebalancing becomes dynamic</h3>
+              <p>
+                Idle v2 replaced all-or-nothing allocation with Dynamic Funds Allocation. The pool is
+                split across protocols to maximise the blended rate, weighing each market&rsquo;s rate,
+                its available liquidity and the impact of the deposit itself. 200,000 DAI arrived in
+                under two weeks.
+              </p>
+              <p class="event__src">Source: <a href="https://medium.com/@idlefinance/announcing-idle-finance-v2-1c4fb4060a34">Announcing Idle Finance v2</a></p>
+            </li>
+
+            <li class="event" data-year="2020">
+              <p class="event__when">2020</p>
+              <h3>More yield sources, and a view on risk</h3>
+              <p>
+                Aave, dYdX and the DAI Savings Rate joined Compound and bZx Fulcrum, across DAI, USDC and
+                USDT. Idle v3 added the Risk-Adjusted strategy, built on the DeFiScore framework from
+                Consensys, which weighs the safety of each protocol alongside its rate. In DeFi Summer
+                the vaults began harvesting governance tokens from every protocol they used and passing
+                them on to depositors.
+              </p>
+              <div class="logos" aria-label="Early yield sources">
+                <img src="/assets/protocols/compound-full.svg" alt="Compound" />
+                <img src="/assets/protocols/aave-full.svg" alt="Aave" />
+                <img src="/assets/protocols/dydx.svg" alt="dYdX" />
+                <span class="chip"><img src="/assets/protocols/fulcrum-mark.svg" alt="" />bZx Fulcrum</span>
+              </div>
+              <p class="event__src">Sources: <a href="https://iq.wiki/wiki/idle">IQ.wiki</a>, <a href="https://medium.com/idle-finance/2020-in-review-a-year-full-of-yield-c296869c838d">Idle, 2020 in review</a></p>
+            </li>
+
+            <li class="event" data-year="2020">
+              <p class="event__when">November 2020</p>
+              <h3>Backed by builders</h3>
+              <p>
+                A $1.2M seed round led by Gumi Cryptos brought in Greenfield, LongHash, The LAO
+                and Dialectic, alongside Consensys from the accelerator. They joined to help
+                grow the ecosystem and set up the DAO.
+              </p>
+              <div class="logos logos--investors" aria-label="Investors">
+                <img src="/assets/investors/consensys.svg" alt="Consensys" />
+                <img src="/assets/investors/gumi.svg" alt="Gumi Cryptos" />
+                <img src="/assets/investors/greenfield.svg" alt="Greenfield" />
+                <span class="logos__break" aria-hidden="true"></span>
+                <img src="/assets/investors/longhash.png" alt="LongHash Ventures" />
+                <img src="/assets/investors/lao.png" alt="The LAO" />
+                <img src="/assets/investors/dialectic.png" alt="Dialectic" />
+              </div>
+              <p class="event__src">Sources: <a href="https://www.theblock.co/news/defi/2020-11-17-defi-yield-idle-finance-seed-funding-84894">The Block</a>, <a href="https://greenfieldcapital.com/?p=1759">Greenfield</a></p>
+            </li>
+
+            <li class="event" data-year="2020">
+              <p class="event__when">November 2020</p>
+              <h3>The Idle DAO</h3>
+              <p>
+                The IDLE token launched and governance moved on-chain. The liquidity bootstrap took
+                deposits from $10M to $100M in two weeks, peaking at $230M.
+              </p>
+              <p class="event__src">Source: <a href="https://medium.com/idle-finance/2020-in-review-a-year-full-of-yield-c296869c838d">Idle, 2020 in review</a></p>
+            </li>
+
+            <li class="event" data-year="2021">
+              <p class="event__when">2021 &ndash; 2022</p>
+              <h3>A DAO that works in workstreams</h3>
+              <p>
+                Idle was one of the first DAOs to fund its work through sub-DAOs. The Pilot League
+                managed the treasury from January 2021. By April, Dev and Treasury Leagues ran on
+                time-boxed mandates with budgets approved by IDLE holders, who acted as a board of
+                directors for decentralised workstreams. From 2022 each League had a Coordinator
+                accountable to the DAO.
+              </p>
+              <p class="event__src">Sources: <a href="https://gov.idle.finance/t/a-step-towards-idle-leagues-dev-treasury/419">Idle forum, Apr 2021</a>, <a href="https://docs.idle.finance/governance/idle-dao/idle-leagues">Idle Leagues docs</a></p>
+            </li>
+
+            <li class="event" data-year="2021">
+              <p class="event__when">2021</p>
+              <h3>A wider product suite</h3>
+              <p>
+                Best Yield v4 shipped after a Quantstamp audit, Idle launched on Polygon in November,
+                and integrator and institutional programs brought the vaults to other protocols and to
+                DAO treasuries.
+              </p>
+              <p class="event__src">Source: <a href="https://medium.com/idle-finance/idle-is-officially-live-on-polygon-4fafe1d1f0a6">Idle is live on Polygon</a></p>
+            </li>
+
+            <li class="event" data-year="2021">
+              <p class="event__when">September 2021</p>
+              <h3>Yield Tranches</h3>
+              <p>
+                Automation moved from optimising yield to shaping risk. Perpetual Yield Tranches split a
+                strategy into a Senior side, protected first, and a Junior side that earns more in
+                exchange for absorbing losses. The beta opened on DAI, Lido stETH followed in February
+                2022, then Euler, Morpho, Clearpool, Ethena, Gearbox and Instadapp on Ethereum, Optimism
+                and Polygon zkEVM.
+              </p>
+              <div class="logos" aria-label="Yield Tranches sources">
+                <img src="/assets/protocols/lido-full.svg" alt="Lido" />
+                <img src="/assets/protocols/morpho-full.svg" alt="Morpho" />
+                <img src="/assets/protocols/clearpool-full.svg" alt="Clearpool" />
+                <span class="chip"><img src="/assets/protocols/euler.svg" alt="" />Euler</span>
+                <span class="chip"><img src="/assets/protocols/ethena.svg" alt="" />Ethena</span>
+                <span class="chip"><img src="/assets/protocols/instadapp.png" alt="" />Instadapp</span>
+              </div>
+              <p class="event__src">Sources: <a href="https://medium.com/idle-finance/idle-perpetual-yield-tranches-time-to-build-gitcoin-gr-11-55812f90e171">Idle, Sep 2021</a>, <a href="https://cryptoslate.com/lido-and-idle-dao-launch-new-risk-adjusted-eth-2-0-staking-products/">CryptoSlate, Feb 2022</a></p>
+            </li>
+
+            <li class="event" data-year="2023">
+              <p class="event__when">2023 &ndash; 2024</p>
+              <h3>Toward on-chain credit</h3>
+              <p>
+                Yield Tranches on on-chain credit brought institutional lenders and borrowers together,
+                and the first credit vaults followed in 2024. The demand was real, and so were the
+                limits: credit needs underwriting, legal terms, and a level of customization and
+                adaptability that no on-chain credit protocol was designed to carry at the time.
+              </p>
+              <p class="event__src">Source: <a href="https://docs.idle.finance/developers/security/audits">Idle audits</a></p>
+            </li>
+
+            <li class="event event--pareto" data-year="2025">
+              <p class="event__when">January 2025</p>
+              <h3>Idle becomes Pareto</h3>
+              <p>
+                On-chain credit needed a sturdier, customisable base layer. The team built it as Pareto,
+                a credit coordination platform where lenders fund Credit Vaults run by institutional
+                managers.
+              </p>
+              <p class="event__src">Source: <a href="https://medium.com/idle-finance/from-idle-to-pareto-redefining-credit-in-defi-c06569cc4eb8">From Idle to Pareto</a></p>
+            </li>
+          </ol>
+        </div>
+
+        <div class="wrap">
+          <div class="handoff">
+            <img class="handoff__logo" src="/assets/logos/pareto-logo-light.svg" alt="Pareto" width="184" height="48" />
+            <p>The story continues at Pareto, with on-chain credit built on what Idle learned.</p>
+            <a class="btn btn--pareto" href="https://pareto.credit/">Visit pareto.credit</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="recover" class="recover" aria-labelledby="recover-title">
+        <div class="wrap">
+          <h2 id="recover-title" class="section-title">Recover your funds</h2>
+          <p class="section-lede">
+            If you deposited in Idle and never withdrew, your funds are still in the vault. There are
+            two ways out.
+          </p>
+
+          <div class="way">
+            <div class="way__head">
+              <h3>With the legacy app</h3>
+            </div>
+            <div class="way__body">
+              <p>
+                Connect the wallet you deposited from, open your position and withdraw. This is the
+                simplest route while the app is online.
+              </p>
+              <a class="btn btn--primary" href="https://app.idle.finance/">Open the legacy app</a>
+            </div>
+          </div>
+
+          <div class="way">
+            <div class="way__head">
+              <h3>Directly on Etherscan</h3>
+              <p>If the app is down or doesn&rsquo;t show your position, call the contract yourself.</p>
+            </div>
+            <div class="way__body">
+              <ol class="steps">
+                <li>
+                  Find the Idle token in your wallet: <code>idleDAI</code>, <code>idleUSDC</code> and
+                  similar for Best Yield, or <code>AA_</code> and <code>BB_</code> tokens for Yield
+                  Tranches.
+                </li>
+                <li>
+                  Look up its vault in the docs:
+                  <a data-guard href="https://docs.idle.finance/developers/best-yield/deployed-contracts/">Best Yield contracts</a> or
+                  <a data-guard href="https://docs.idle.finance/developers/yield-tranches/deployed-contracts/">Yield Tranches contracts</a>.
+                  For tranches, use the contract tagged <em>CDO</em>.
+                </li>
+                <li>On Etherscan, open <em>Contract</em>, then <em>Write as Proxy</em>, and connect your wallet.</li>
+                <li>
+                  Call <span class="fn"><code>redeemIdleToken(amount)</code><button class="copy" type="button" data-copy="redeemIdleToken" aria-label="Copy redeemIdleToken"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" rx="2"/><path d="M10.5 3.2V3a1.5 1.5 0 0 0-1.5-1.5H3A1.5 1.5 0 0 0 1.5 3v6A1.5 1.5 0 0 0 3 10.5h.2"/></svg><svg class="copy__ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg></button></span> for Best Yield, or
+                  <span class="fn"><code>withdrawAA(amount)</code><button class="copy" type="button" data-copy="withdrawAA" aria-label="Copy withdrawAA"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" rx="2"/><path d="M10.5 3.2V3a1.5 1.5 0 0 0-1.5-1.5H3A1.5 1.5 0 0 0 1.5 3v6A1.5 1.5 0 0 0 3 10.5h.2"/></svg><svg class="copy__ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg></button></span> for Senior and <span class="fn"><code>withdrawBB(amount)</code><button class="copy" type="button" data-copy="withdrawBB" aria-label="Copy withdrawBB"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" rx="2"/><path d="M10.5 3.2V3a1.5 1.5 0 0 0-1.5-1.5H3A1.5 1.5 0 0 0 1.5 3v6A1.5 1.5 0 0 0 3 10.5h.2"/></svg><svg class="copy__ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg></button></span> for
+                  Junior tranches.
+                </li>
+                <li>
+                  Enter the amount with 18 decimals. Type your token balance here and copy the value:
+                  <span class="conv">
+                    <label class="conv__in">
+                      <span class="sr-only">Token amount</span>
+                      <input type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="1.5" data-conv-in />
+                      <span aria-hidden="true">tokens</span>
+                    </label>
+                    <span class="conv__arrow" aria-hidden="true">=</span>
+                    <output class="conv__out" data-conv-out aria-live="polite">1500000000000000000</output>
+                    <button class="copy" type="button" data-copy-from="[data-conv-out]" aria-label="Copy amount"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" rx="2"/><path d="M10.5 3.2V3a1.5 1.5 0 0 0-1.5-1.5H3A1.5 1.5 0 0 0 1.5 3v6A1.5 1.5 0 0 0 3 10.5h.2"/></svg><svg class="copy__ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg></button>
+                  </span>
+                  <span class="conv__err" data-conv-err hidden>Use digits and at most one dot, up to 18 decimals.</span>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="legacy" aria-labelledby="legacy-title">
+        <div class="wrap legacy__grid">
+          <div>
+            <h2 id="legacy-title" class="section-title">Audited along the way</h2>
+            <p class="section-lede">
+              Independent reviews of Idle&rsquo;s contracts, from the first vaults to Credit Vaults.
+              Full reports are in the docs.
+            </p>
+            <a class="btn" href="https://docs.idle.finance/developers/security/audits">See all audits</a>
+          </div>
+          <table class="audits">
+            <thead>
+              <tr><th scope="col">Date</th><th scope="col">Scope</th><th scope="col">Auditor</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>2019 &ndash; 2021</td><td>Best Yield vaults</td><td>Quantstamp</td></tr>
+              <tr><td>Nov 2020</td><td>Governance</td><td>Quantstamp</td></tr>
+              <tr><td>Jun 2021</td><td>Yield Tranches</td><td>Consensys Diligence</td></tr>
+              <tr><td>Oct 2021</td><td>Yield Tranches</td><td>Certik</td></tr>
+              <tr><td>2023</td><td>Yield Tranches v2</td><td>Hans Friese, Hats Finance</td></tr>
+              <tr><td>2024</td><td>Credit Vaults</td><td>Hans Friese</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <dialog class="guard" data-guard-dialog aria-labelledby="guard-title">
+      <form method="dialog" class="guard__box">
+        <h2 id="guard-title">Before you continue</h2>
+        <p>Idle is no longer maintained. Keep these rules in mind when you recover your funds:</p>
+        <ul>
+          <li>Nobody from the team will ever ask for your seed phrase or private keys.</li>
+          <li>Nobody will ask you to send funds to &ldquo;unlock&rdquo; a withdrawal.</li>
+          <li>Nobody will ask you to transact with protocols or smart contracts that are not listed in the official Idle or Pareto docs.</li>
+          <li>Withdrawals only ever go from the vault to your own wallet.</li>
+        </ul>
+        <p class="guard__fine">You use the app and the contracts at your own risk. The team is not responsible for losses from scams, phishing or transactions you sign.</p>
+        <label class="guard__ack"><input type="checkbox" data-guard-ack /> I understand and want to continue</label>
+        <div class="guard__actions">
+          <button class="btn" value="cancel">Cancel</button>
+          <button class="btn btn--primary" value="go" data-guard-go disabled>Continue</button>
+        </div>
+      </form>
+    </dialog>
+
+    <footer class="site-footer">
+      <button type="button" class="bot" data-bot aria-label="Idle bot"><span class="bot__body"><img src="/assets/illustrations/idle-bot.webp" alt="" width="351" height="360" loading="lazy" /></span></button>
+      <div class="wrap site-footer__grid">
+        <div class="site-footer__brand">
+          <img src="/assets/logos/logo-full-white.svg" alt="Idle" width="150" height="71" />
+          <p>The team behind Idle now builds <a href="https://pareto.credit/">Pareto</a>.</p>
+        </div>
+        <div>
+          <h2>Use Idle</h2>
+          <ul>
+            <li><a href="https://app.idle.finance/">Legacy app</a></li>
+            <li><a data-guard href="https://docs.idle.finance/">Docs</a></li>
+            <li><a href="/#recover">Recover funds</a></li>
+            <li><a href="https://github.com/Idle-Finance/">GitHub</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Governance archive</h2>
+          <ul>
+            <li><a href="https://gov.idle.finance/">Forum</a></li>
+            <li><a href="https://www.tally.xyz/gov/idle">Tally</a></li>
+            <li><a href="https://snapshot.org/#/idlefinance.eth">Snapshot</a></li>
+            <li><a href="https://medium.com/idle-finance">Blog</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Legal</h2>
+          <ul>
+            <li><a href="/terms-of-service">Terms of Service</a></li>
+            <li><a href="/privacy-policy">Privacy Policy</a></li>
+            <li><a href="/legal-notice">Legal Notice</a></li>
+            <li><a href="/risks-disclosure-statement">Risks Disclosure</a></li>
+            <li><a href="/restricted-persons">Restricted Persons</a></li>
+            <li><a href="https://www.iubenda.com/privacy-policy/61211749/cookie-policy">Cookie Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="wrap site-footer__base">
+        <p>&copy; Idle DAO LLC</p>
+        <p><a href="https://twitter.com/idlefinance">X</a><a href="https://discord.gg/mpySAJp">Discord</a><a href="https://www.linkedin.com/company/idlefinance">LinkedIn</a></p>
+      </div>
+    </footer>
+
+  </body>
 </html>
