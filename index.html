@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- @partial head -->
+    <title>Idle Finance: one of DeFi's first yield aggregators</title>
+    <meta name="description" content="Idle Finance put idle capital to work across DeFi lending protocols from 2019 to 2025. The products are no longer maintained, but every contract stays on-chain and every deposit can still be withdrawn. Idle is now Pareto." />
+    <meta property="og:title" content="Idle Finance: one of DeFi's first yield aggregators" />
+    <meta property="og:description" content="The story of Idle, from gas auctions to Pareto. Use the legacy app, read the docs, or recover funds directly from the contracts." />
+    <meta property="og:image" content="https://idle.finance/og-image.png" />
+    <meta property="og:url" content="https://idle.finance/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <!-- @partial header -->
+
+    <main id="main">
+      <section class="hero">
+        <div class="wrap hero__inner">
+          <p class="hero__years">2019 &ndash; 2025</p>
+          <h1 class="hero__title">One of DeFi&rsquo;s first yield aggregators.</h1>
+          <p class="hero__lede">
+            For six years Idle moved deposits between lending protocols so that no capital sat idle.
+            The products are no longer maintained, but the contracts are still on-chain and every
+            deposit can still be withdrawn.
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="https://app.idle.finance/">Open the legacy app</a>
+            <a class="btn" href="https://docs.idle.finance/">Read the docs</a>
+            <a class="btn btn--quiet" href="#recover">Recover funds</a>
+          </div>
+        </div>
+
+        <div class="wrap">
+          <ul class="facts" aria-label="Status">
+            <li>
+              <strong>No new deposits.</strong>
+              Vaults are closed to new funds and no longer rebalanced or monitored.
+            </li>
+            <li>
+              <strong>Withdrawals always open.</strong>
+              Contracts are immutable. You can exit through the legacy app or straight from Etherscan.
+            </li>
+            <li>
+              <strong>The team is building Pareto.</strong>
+              For current products, go to <a href="https://pareto.credit/">pareto.credit</a>.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="story" class="story" aria-labelledby="story-title">
+        <div class="wrap">
+          <h2 id="story-title" class="section-title">How Idle got here</h2>
+        </div>
+
+        <div class="wrap story__grid">
+          <div class="story__rail" aria-hidden="true">
+            <span class="story__year" data-year-display>2018</span>
+          </div>
+
+          <ol class="timeline">
+            <li class="event" data-year="2018">
+              <p class="event__when">2018 &ndash; 2019</p>
+              <h3>Racing for gas</h3>
+              <p>
+                Before Idle, the team ran arbitrage bots on Ethereum, outbidding other bots in priority
+                gas auctions to land trades first. This was the earliest form of what is now called
+                MEV, and the team&rsquo;s bots were part of the activity measured in the
+                <a href="https://arxiv.org/abs/1904.05234">Flash Boys 2.0</a> paper. Lending on Ethereum
+                was young: Compound had just launched and Aave, as people know it today, was more
+                than a year away.
+              </p>
+              <p>
+                Between trades, the capital sat idle. The question became how to make it work.
+              </p>
+              <p class="event__src">Source: <a href="https://arxiv.org/abs/1904.05234">Daian et al., Flash Boys 2.0 (2019)</a></p>
+            </li>
+
+            <li class="event" data-year="2019">
+              <p class="event__when">Summer 2019</p>
+              <h3>A hackathon idea</h3>
+              <p>
+                At the Gitcoin Beyond Blockchain Relay, in the Open Finance track, the team built a
+                contract that moves pooled funds to whichever lending protocol pays the best rate. It
+                placed second, and the team started to grow.
+              </p>
+              <p class="event__src">Source: <a href="https://medium.com/consensys-media/labs-spotlight-the-journey-from-hackathon-to-breakout-defi-startup-692297d407a4">Consensys Labs, Nov 2019</a></p>
+            </li>
+
+            <li class="event" data-year="2019">
+              <p class="event__when">August 2019</p>
+              <h3>Idle goes live</h3>
+              <p>
+                idleDAI launched on mainnet, routing deposits between Compound and Fulcrum behind a
+                guarded $30k cap. A single transaction rebalanced the whole pool to the best rate.
+                From November, Idle went through Tachyon, the Consensys Labs accelerator, and graduated
+                in February 2020.
+              </p>
+              <p class="event__src">Sources: <a href="https://www.theblock.co/news/defi/2020-11-17-defi-yield-idle-finance-seed-funding-84894">The Block</a>, <a href="https://medium.com/idle-finance/2020-in-review-a-year-full-of-yield-c296869c838d">Idle, 2020 in review</a></p>
+            </li>
+
+            <li class="event" data-year="2020">
+              <p class="event__when">February 2020</p>
+              <h3>Rebalancing becomes dynamic</h3>
+              <p>
+                Idle v2 replaced all-or-nothing allocation with Dynamic Funds Allocation. The pool is
+                split across protocols to maximise the blended rate, weighing each market&rsquo;s rate,
+                its available liquidity and the impact of the deposit itself. 200,000 DAI arrived in
+                under two weeks.
+              </p>
+              <p class="event__src">Source: <a href="https://medium.com/@idlefinance/announcing-idle-finance-v2-1c4fb4060a34">Announcing Idle Finance v2</a></p>
+            </li>
+
+            <li class="event" data-year="2020">
+              <p class="event__when">2020</p>
+              <h3>More yield sources, and a view on risk</h3>
+              <p>
+                Aave, dYdX and the DAI Savings Rate joined Compound and Fulcrum, across DAI, USDC and
+                USDT. Idle v3 added the Risk-Adjusted strategy, built on the DeFiScore framework from
+                Consensys, which weighs the safety of each protocol alongside its rate. In DeFi Summer
+                the vaults began harvesting governance tokens from every protocol they used and passing
+                them on to depositors.
+              </p>
+              <div class="logos logos--sources" aria-label="Yield sources over the years">
+                <img src="/assets/protocols/compound-full.svg" alt="Compound" />
+                <img src="/assets/protocols/aave-full.svg" alt="Aave" />
+                <img src="/assets/protocols/lido-full.svg" alt="Lido" />
+                <img src="/assets/protocols/morpho-full.svg" alt="Morpho" />
+                <img src="/assets/protocols/clearpool-full.svg" alt="Clearpool" />
+              </div>
+              <p class="event__src">Sources: <a href="https://iq.wiki/wiki/idle">IQ.wiki</a>, <a href="https://medium.com/idle-finance/2020-in-review-a-year-full-of-yield-c296869c838d">Idle, 2020 in review</a></p>
+            </li>
+
+            <li class="event" data-year="2020">
+              <p class="event__when">November 2020</p>
+              <h3>Backed by builders</h3>
+              <p>
+                A $1.2M seed round led by Gumi Cryptos brought in Greenfield, LongHash, The LAO,
+                Dialectic and BR Capital, alongside Consensys from the accelerator. They joined to help
+                grow the ecosystem and set up the DAO.
+              </p>
+              <div class="logos logos--investors" aria-label="Investors">
+                <img src="/assets/investors/consensys.svg" alt="Consensys" />
+                <img src="/assets/investors/gumi.svg" alt="Gumi Cryptos" />
+                <img src="/assets/investors/greenfield.svg" alt="Greenfield" />
+                <img src="/assets/investors/longhash.png" alt="LongHash Ventures" />
+                <img src="/assets/investors/lao.png" alt="The LAO" />
+                <img src="/assets/investors/dialectic.png" alt="Dialectic" />
+                <img src="/assets/investors/brcapital.svg" alt="BR Capital" />
+              </div>
+              <p class="event__src">Sources: <a href="https://www.theblock.co/news/defi/2020-11-17-defi-yield-idle-finance-seed-funding-84894">The Block</a>, <a href="https://greenfieldcapital.com/?p=1759">Greenfield</a></p>
+            </li>
+
+            <li class="event" data-year="2020">
+              <p class="event__when">November 2020</p>
+              <h3>The Idle DAO</h3>
+              <p>
+                The IDLE token launched and governance moved on-chain. The liquidity bootstrap took
+                deposits from $10M to $100M in two weeks, peaking at $230M.
+              </p>
+              <p class="event__src">Source: <a href="https://medium.com/idle-finance/2020-in-review-a-year-full-of-yield-c296869c838d">Idle, 2020 in review</a></p>
+            </li>
+
+            <li class="event" data-year="2021">
+              <p class="event__when">2021 &ndash; 2022</p>
+              <h3>A DAO that works in workstreams</h3>
+              <p>
+                Idle was one of the first DAOs to fund its work through sub-DAOs. The Pilot League
+                managed the treasury from January 2021. By April, Dev and Treasury Leagues ran on
+                time-boxed mandates with budgets approved by IDLE holders, who acted as a board of
+                directors for decentralised workstreams. From 2022 each League had a Coordinator
+                accountable to the DAO.
+              </p>
+              <p class="event__src">Sources: <a href="https://gov.idle.finance/t/a-step-towards-idle-leagues-dev-treasury/419">Idle forum, Apr 2021</a>, <a href="https://docs.idle.finance/governance/idle-dao/idle-leagues">Idle Leagues docs</a></p>
+            </li>
+
+            <li class="event" data-year="2021">
+              <p class="event__when">2021</p>
+              <h3>A wider product suite</h3>
+              <p>
+                Best Yield v4 shipped after a Quantstamp audit, Idle launched on Polygon in November,
+                and integrator and institutional programs brought the vaults to other protocols and to
+                DAO treasuries.
+              </p>
+              <p class="event__src">Source: <a href="https://medium.com/idle-finance/idle-is-officially-live-on-polygon-4fafe1d1f0a6">Idle is live on Polygon</a></p>
+            </li>
+
+            <li class="event" data-year="2021">
+              <p class="event__when">September 2021</p>
+              <h3>Yield Tranches</h3>
+              <p>
+                Automation moved from optimising yield to shaping risk. Perpetual Yield Tranches split a
+                strategy into a Senior side, protected first, and a Junior side that earns more in
+                exchange for absorbing losses. The beta opened on DAI, Lido stETH followed in February
+                2022, then Morpho, Clearpool, Gearbox and Instadapp on Ethereum, Optimism and Polygon
+                zkEVM.
+              </p>
+              <p class="event__src">Sources: <a href="https://medium.com/idle-finance/idle-perpetual-yield-tranches-time-to-build-gitcoin-gr-11-55812f90e171">Idle, Sep 2021</a>, <a href="https://cryptoslate.com/lido-and-idle-dao-launch-new-risk-adjusted-eth-2-0-staking-products/">CryptoSlate, Feb 2022</a></p>
+            </li>
+
+            <li class="event" data-year="2023">
+              <p class="event__when">2023 &ndash; 2024</p>
+              <h3>Toward on-chain credit</h3>
+              <p>
+                Tranches on Clearpool brought institutional borrowers on-chain, and the first credit
+                vaults followed in 2024. The demand was real, and so were the limits: credit needs
+                underwriting, legal terms and settlement that a yield aggregator was never designed
+                to carry.
+              </p>
+              <p class="event__src">Source: <a href="https://docs.idle.finance/developers/security/audits">Idle audits</a></p>
+            </li>
+
+            <li class="event event--pareto" data-year="2024">
+              <p class="event__when">December 2024</p>
+              <h3>Idle becomes Pareto</h3>
+              <p>
+                On-chain credit needed a sturdier, customisable base layer. The team built it as Pareto,
+                a credit coordination platform where lenders fund Credit Vaults run by institutional
+                managers. IDLE was retired through governance and carried over to PAR.
+              </p>
+              <p class="event__src">Source: <a href="https://medium.com/idle-finance/from-idle-to-pareto-redefining-credit-in-defi-c06569cc4eb8">From Idle to Pareto</a></p>
+            </li>
+          </ol>
+        </div>
+
+        <div class="wrap">
+          <div class="handoff">
+            <img class="handoff__logo" src="/assets/logos/pareto-logo-light.svg" alt="Pareto" width="184" height="48" />
+            <p>The story continues at Pareto, with on-chain credit built on what Idle learned.</p>
+            <a class="btn btn--pareto" href="https://pareto.credit/">Visit pareto.credit</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="recover" class="recover" aria-labelledby="recover-title">
+        <div class="wrap">
+          <h2 id="recover-title" class="section-title">Recover your funds</h2>
+          <p class="section-lede">
+            If you deposited in Idle and never withdrew, your funds are still in the vault. There are
+            two ways out.
+          </p>
+
+          <div class="recover__grid">
+            <div class="way">
+              <h3>With the legacy app</h3>
+              <p>
+                Connect the wallet you deposited from, open your position and withdraw. This is the
+                simplest route while the app is online.
+              </p>
+              <a class="btn btn--primary" href="https://app.idle.finance/">Open the legacy app</a>
+            </div>
+
+            <div class="way way--wide">
+              <h3>Directly on Etherscan</h3>
+              <p>If the app is down or doesn&rsquo;t show your position, call the contract yourself.</p>
+              <ol class="steps">
+                <li>
+                  Find the Idle token in your wallet: <code>idleDAI</code>, <code>idleUSDC</code> and
+                  similar for Best Yield, or <code>AA_</code> and <code>BB_</code> tokens for Yield
+                  Tranches.
+                </li>
+                <li>
+                  Look up its vault in the docs:
+                  <a href="https://docs.idle.finance/developers/best-yield/deployed-contracts/">Best Yield contracts</a> or
+                  <a href="https://docs.idle.finance/developers/yield-tranches/deployed-contracts/">Yield Tranches contracts</a>.
+                  For tranches, use the contract tagged <em>CDO</em>.
+                </li>
+                <li>On Etherscan, open <em>Contract</em>, then <em>Write as Proxy</em>, and connect your wallet.</li>
+                <li>
+                  Call <code>redeemIdleToken(amount)</code> for Best Yield, or
+                  <code>withdrawAA(amount)</code> for Senior and <code>withdrawBB(amount)</code> for
+                  Junior tranches.
+                </li>
+                <li>
+                  Enter the amount with 18 decimals: 1 token is <code>1000000000000000000</code>.
+                  Etherscan&rsquo;s <a href="https://etherscan.io/unitconverter">unit converter</a> helps.
+                </li>
+              </ol>
+              <p class="way__more">
+                Step-by-step guide with screenshots:
+                <a href="https://docs.idle.finance/other/guides/redeem-funds-smart-contracts.html">Redeem funds through smart contracts</a>.
+                The same calls work from a Safe with the Transaction Builder.
+              </p>
+            </div>
+          </div>
+
+          <p class="warning">
+            Nobody from the team will ever ask for your seed phrase or ask you to send funds to
+            &ldquo;unlock&rdquo; a withdrawal. Withdrawals only ever go from the vault to your own
+            wallet. Stuck? Ask on <a href="https://discord.gg/mpySAJp">Discord</a>.
+          </p>
+        </div>
+      </section>
+
+      <section class="legacy" aria-labelledby="legacy-title">
+        <div class="wrap legacy__grid">
+          <div>
+            <h2 id="legacy-title" class="section-title">Audited along the way</h2>
+            <p class="section-lede">
+              Independent reviews of Idle&rsquo;s contracts, from the first vaults to Credit Vaults.
+              Full reports are in the docs.
+            </p>
+            <a class="btn" href="https://docs.idle.finance/developers/security/audits">See all audits</a>
+          </div>
+          <table class="audits">
+            <thead>
+              <tr><th scope="col">Date</th><th scope="col">Scope</th><th scope="col">Auditor</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>2019 &ndash; 2021</td><td>Best Yield vaults</td><td>Quantstamp</td></tr>
+              <tr><td>Nov 2020</td><td>Governance</td><td>Quantstamp</td></tr>
+              <tr><td>Jun 2021</td><td>Yield Tranches</td><td>Consensys Diligence</td></tr>
+              <tr><td>Oct 2021</td><td>Yield Tranches</td><td>Certik</td></tr>
+              <tr><td>2023</td><td>Yield Tranches v2</td><td>Hans Friese, Hats Finance</td></tr>
+              <tr><td>2024</td><td>Credit Vaults</td><td>Hans Friese</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- @partial footer -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
