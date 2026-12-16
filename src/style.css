@@ -215,15 +215,12 @@ h1, h2, h3 { font-family: var(--display); color: var(--paper); margin: 0; }
 }
 .handoff__logo { height: 44px; width: auto; }
 .handoff p { margin: 0; max-width: 44ch; font-size: 20px; color: var(--pareto-paper); }
-/* Pipes: fixed at the bottom-left while reading the story; the year comes out of the right pipe */
-.story__pipes { display: none; }
-@media (min-width: 1100px) and (min-height: 640px) {
-  .story { --tube: min(34vh, 300px); --rail-left: calc(max(0px, (100vw - var(--wrap)) / 2) + var(--gutter)); --pipe-x: calc(var(--tube) * 0.961 - var(--rail-left) + 6px); }
-  .story__pipes { display: block; position: fixed; left: 0; bottom: 0; z-index: 1; height: var(--tube); width: auto; pointer-events: none; opacity: 0; transform: translateX(-32px); transition: opacity 400ms var(--ease-out), transform 400ms var(--ease-out); }
-  .story__pipes.is-on { opacity: 1; transform: none; }
-  .story__rail { padding-left: var(--pipe-x); clip-path: inset(-200vh -100vw -200vh var(--pipe-x)); }
-  .story__year { top: calc(100vh - var(--tube) * 0.759 - 0.5em); font-size: clamp(84px, 8vw, 140px); }
-}
+/* Pipes illustration: fixed bottom-right behind the story, soft so the content stays on top.
+   Shown while reading the story, gone once Pareto takes over. */
+.story__pipes { position: fixed; right: 0; bottom: 0; z-index: 0; height: min(72vh, 660px); width: auto; pointer-events: none; opacity: 0; filter: blur(3px); transform: translateY(24px); transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out); }
+.story__pipes.is-on { opacity: 0.32; transform: none; }
+.story__grid { position: relative; z-index: 1; }
+@media (max-width: 820px) { .story__pipes { height: 48vh; } .story__pipes.is-on { opacity: 0.22; } }
 @media (max-width: 820px) { .handoff { grid-template-columns: 1fr; } }
 
 /* Story on small screens: the year becomes a slim sticky bar */

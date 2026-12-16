@@ -29,7 +29,6 @@ function renderYear(year) {
   }
   shownYear = year;
 }
-const pipesMQ = window.matchMedia('(min-width: 1100px) and (min-height: 640px)');
 const pipes = document.querySelector('.story__pipes');
 const story = document.querySelector('#story');
 
@@ -37,19 +36,6 @@ function setYear(year, final) {
   if (!yearEl) return;
   yearEl.classList.toggle('is-final', final);
   if (year === shownYear) return;
-  if (pipesMQ.matches && shownYear && !reduced) {
-    // Pipes layout: the new year slides out of the right pipe, the old one moves on.
-    yearEl.getAnimations().forEach((a) => a.cancel());
-    const dir = Number(year) > Number(shownYear) ? 1 : -1;
-    shownYear = year;
-    const out = yearEl.animate([{ transform: 'none', opacity: 1 }, { transform: `translateX(${dir * 24}%)`, opacity: 0 }], { duration: 180, easing: 'ease-in', fill: 'forwards' });
-    out.finished.then(() => {
-        renderYear(year);
-        out.cancel();
-        yearEl.animate([{ transform: `translateX(${dir > 0 ? -100 : 24}%)`, opacity: dir > 0 ? 1 : 0 }, { transform: 'none', opacity: 1 }], { duration: 560, easing: EASE_OUT });
-      }, () => {});
-    return;
-  }
   if (!shownYear || reduced || year.length !== shownYear.length) {
     renderYear(year);
     return;
@@ -95,11 +81,10 @@ function update() {
   }
   if (current) setYear(current.dataset.year, current === pareto);
 
-  if (pipes && story && pipesMQ.matches) {
-    // Visible while the year is pinned to the pipe: from the story's start until the rail stops sticking.
+  if (pipes && story) {
+    // Behind the story while reading it; fades out when Pareto becomes the current step.
     const r = story.getBoundingClientRect();
-    const rail = yearEl.parentElement.getBoundingClientRect();
-    const on = r.top < vh * 0.4 && rail.bottom > vh - 20;
+    const on = r.top < vh * 0.4 && r.bottom > vh && current !== pareto;
     if (pipes.classList.contains('is-on') !== on) pipes.classList.toggle('is-on', on);
   }
 
