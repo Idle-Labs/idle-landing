@@ -1,18 +1,4 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
-# dependencies
-/node_modules
-/dist
-/dist_2
-/package
-
-# Files
-gsap-by-johny.tgz
+node_modules
+dist
 .DS_Store
-
-# Configs
-app/scripts/core/configs.ts
-
-yarn-error.log
-
-.env
+*.log
