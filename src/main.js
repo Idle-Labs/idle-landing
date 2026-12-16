@@ -227,3 +227,33 @@ if (convIn && convOut) {
     convOut.textContent = wei === '' ? '1500000000000000000' : wei;
   });
 }
+
+// Safety notice before the legacy app or the docs. Accepted once per browser session.
+const guard = document.querySelector('[data-guard-dialog]');
+if (guard && guard.showModal) {
+  const ack = guard.querySelector('[data-guard-ack]');
+  const go = guard.querySelector('[data-guard-go]');
+  let target = null;
+  ack.addEventListener('change', () => { go.disabled = !ack.checked; });
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href]');
+    if (!a || e.defaultPrevented || e.button !== 0) return;
+    if (!(a.hasAttribute('data-guard') || a.hostname === 'app.idle.finance')) return;
+    let ok = false;
+    try { ok = sessionStorage.getItem('idle-guard') === '1'; } catch {}
+    if (ok) return;
+    e.preventDefault();
+    target = { href: a.href, newTab: e.metaKey || e.ctrlKey || a.target === '_blank' };
+    ack.checked = false; go.disabled = true;
+    guard.returnValue = '';
+    guard.showModal();
+  });
+  guard.addEventListener('close', () => {
+    if (guard.returnValue !== 'go' || !target) return;
+    try { sessionStorage.setItem('idle-guard', '1'); } catch {}
+    if (target.newTab) window.open(target.href, '_blank', 'noopener');
+    else window.location.href = target.href;
+    target = null;
+  });
+  guard.addEventListener('click', (e) => { if (e.target === guard) guard.close('cancel'); });
+}

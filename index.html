@@ -40,7 +40,7 @@
             </p>
             <div class="hero__actions reveal" style="--i: 4">
               <a class="btn btn--primary" href="https://app.idle.finance/">Open the legacy app</a>
-              <a class="btn" href="https://docs.idle.finance/">Read the docs</a>
+              <a data-guard class="btn" href="https://docs.idle.finance/">Read the docs</a>
             </div>
           </div>
 
@@ -310,8 +310,8 @@
                 </li>
                 <li>
                   Look up its vault in the docs:
-                  <a href="https://docs.idle.finance/developers/best-yield/deployed-contracts/">Best Yield contracts</a> or
-                  <a href="https://docs.idle.finance/developers/yield-tranches/deployed-contracts/">Yield Tranches contracts</a>.
+                  <a data-guard href="https://docs.idle.finance/developers/best-yield/deployed-contracts/">Best Yield contracts</a> or
+                  <a data-guard href="https://docs.idle.finance/developers/yield-tranches/deployed-contracts/">Yield Tranches contracts</a>.
                   For tranches, use the contract tagged <em>CDO</em>.
                 </li>
                 <li>On Etherscan, open <em>Contract</em>, then <em>Write as Proxy</em>, and connect your wallet.</li>
@@ -337,12 +337,6 @@
               </ol>
             </div>
           </div>
-
-          <p class="warning">
-            Nobody from the team will ever ask for your seed phrase or ask you to send funds to
-            &ldquo;unlock&rdquo; a withdrawal. Withdrawals only ever go from the vault to your own
-            wallet.
-          </p>
         </div>
       </section>
 
@@ -372,6 +366,25 @@
         </div>
       </section>
     </main>
+
+    <dialog class="guard" data-guard-dialog aria-labelledby="guard-title">
+      <form method="dialog" class="guard__box">
+        <h2 id="guard-title">Before you continue</h2>
+        <p>Idle is no longer maintained. Keep these rules in mind when you recover your funds:</p>
+        <ul>
+          <li>Nobody from the team will ever ask for your seed phrase or private keys.</li>
+          <li>Nobody will ask you to send funds to &ldquo;unlock&rdquo; a withdrawal.</li>
+          <li>Nobody will ask you to transact with protocols or smart contracts that are not listed in the official Idle or Pareto docs.</li>
+          <li>Withdrawals only ever go from the vault to your own wallet.</li>
+        </ul>
+        <p class="guard__fine">You use the app and the contracts at your own risk. The team is not responsible for losses from scams, phishing or transactions you sign.</p>
+        <label class="guard__ack"><input type="checkbox" data-guard-ack /> I understand and want to continue</label>
+        <div class="guard__actions">
+          <button class="btn" value="cancel">Cancel</button>
+          <button class="btn btn--primary" value="go" data-guard-go disabled>Continue</button>
+        </div>
+      </form>
+    </dialog>
 
     <!-- @partial footer -->
     <script type="module" src="/src/main.js"></script>
