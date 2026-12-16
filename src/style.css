@@ -110,35 +110,36 @@ h1, h2, h3 { font-family: var(--display); color: var(--paper); margin: 0; }
 @keyframes drift-b { from { transform: translate3d(0, 0, 0) scale(1.05); } to { transform: translate3d(-14vw, 16vh, 0) scale(.85); } }
 @keyframes ring { 0%, 100% { stroke-opacity: .05; } 45% { stroke-opacity: .2; } }
 
-.hero__inner { position: relative; }
-.hero__years { margin: 0 0 24px; font: 600 18px/1 var(--display); color: var(--idle-peri); font-variant-numeric: tabular-nums; }
-.hero__title { font-size: clamp(50px, 8.4vw, 124px); line-height: .94; letter-spacing: -0.045em; font-weight: 700; }
+.hero__inner { position: relative; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 88px); align-items: center; }
+.hero__title { font-size: clamp(44px, 5.6vw, 84px); line-height: .98; letter-spacing: -0.04em; font-weight: 700; }
 .hero__title span { display: block; }
-.hero__row { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 96px); align-items: end; margin-top: clamp(36px, 4vw, 56px); }
-@media (max-width: 960px) { .hero__row { grid-template-columns: 1fr; } }
+.hero__lede { max-width: 52ch; margin: 32px 0 0; font-size: clamp(19px, 1.5vw, 21px); line-height: 1.55; color: var(--ink-2); }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
 
-/* Rebalancing illustration: the pool split re-flows every few seconds */
-.rebal { margin: 0; }
-.rebal__bar { display: flex; gap: 4px; height: 22px; }
-.rebal__bar span { flex: var(--w) 1 0; min-width: 6px; border-radius: 4px; transition: flex-grow 1.2s cubic-bezier(.6, 0, .2, 1); }
-.rebal__bar span:nth-child(1), .rebal__legend li:nth-child(1) i { background: var(--idle-blue-hi); }
-.rebal__bar span:nth-child(2), .rebal__legend li:nth-child(2) i { background: #3973cf; }
-.rebal__bar span:nth-child(3), .rebal__legend li:nth-child(3) i { background: var(--idle-peri); }
-.rebal__bar span:nth-child(4), .rebal__legend li:nth-child(4) i { background: #e3e8fb; }
-.rebal__bar span { position: relative; overflow: hidden; }
-.rebal__bar span::after { /* a soft sheen passes through after each rebalance */
-  content: ''; position: absolute; inset: 0; translate: -100% 0; background: linear-gradient(90deg, transparent, rgb(255 255 255 / .45), transparent);
+/* Rebalancing donut: allocations re-split every few seconds, the blended APY drifts up in a range */
+.donut { position: relative; width: 100%; max-width: 480px; justify-self: end; }
+.donut__svg { width: 100%; height: auto; display: block; transform: rotate(-90deg); overflow: visible; }
+.donut__svg circle { fill: none; stroke-width: 22; }
+.donut__track { stroke: rgb(156 175 246 / .08); }
+.donut__seg:nth-of-type(2), .donut__legend li:nth-child(1) i { stroke: var(--idle-blue-hi); background: var(--idle-blue-hi); }
+.donut__seg:nth-of-type(3), .donut__legend li:nth-child(2) i { stroke: #3973cf; background: #3973cf; }
+.donut__seg:nth-of-type(4), .donut__legend li:nth-child(3) i { stroke: var(--idle-peri); background: var(--idle-peri); }
+.donut__seg:nth-of-type(5), .donut__legend li:nth-child(4) i { stroke: #e3e8fb; background: #e3e8fb; }
+.donut::before { /* soft glow behind the ring */
+  content: ''; position: absolute; left: 12%; right: 12%; top: 0; aspect-ratio: 1; margin-top: 12%; border-radius: 50%; background: radial-gradient(closest-side, rgb(47 67 255 / .4), transparent); filter: blur(30px); z-index: -1;
 }
-.rebal.is-moving .rebal__bar span::after { animation: sheen 1.2s ease-out; }
-@keyframes sheen { to { translate: 100% 0; } }
-.rebal__legend { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 8px 16px; font-size: 15px; color: var(--ink-3); }
-.rebal__legend li { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
-.rebal__legend i { width: 8px; height: 8px; border-radius: 2px; }
-.rebal__legend b { font: 600 15px/1 var(--display); color: var(--paper); font-variant-numeric: tabular-nums; min-width: 3ch; }
-.rebal figcaption { margin-top: 14px; font-size: 14px; line-height: 1.5; color: var(--ink-3); }
-@media (max-width: 520px) { .rebal__legend { grid-template-columns: repeat(2, auto); justify-content: start; } }
-.hero__lede { max-width: 56ch; margin: 0; font-size: clamp(19px, 1.6vw, 22px); line-height: 1.55; color: var(--ink-2); }
-.hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.donut__center { position: absolute; left: 0; right: 0; top: 0; aspect-ratio: 1; display: grid; place-content: center; text-align: center; }
+.donut__apy { font: 700 clamp(40px, 4.4vw, 64px)/1 var(--display); letter-spacing: -0.04em; color: var(--paper); font-variant-numeric: tabular-nums; }
+.donut__label { margin-top: 10px; font-size: 16px; color: var(--ink-3); }
+.donut__legend { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 8px 16px; font-size: 15px; color: var(--ink-3); }
+.donut__legend li { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.donut__legend i { width: 8px; height: 8px; border-radius: 2px; }
+.donut__legend b { font: 600 15px/1 var(--display); color: var(--paper); font-variant-numeric: tabular-nums; min-width: 3ch; }
+@media (max-width: 960px) {
+  .hero__inner { grid-template-columns: 1fr; }
+  .donut { justify-self: center; max-width: 400px; margin-top: 24px; }
+}
+@media (max-width: 520px) { .donut__legend { grid-template-columns: repeat(2, auto); justify-content: center; gap: 10px 28px; } }
 
 /* One orchestrated entrance: the hero lines rise in sequence on load */
 .reveal { animation: rise .9s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--i, 0) * 110ms + 120ms); }
@@ -267,6 +268,5 @@ h1, h2, h3 { font-family: var(--display); color: var(--paper); margin: 0; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
   .event { opacity: 1; }
-  .reveal, .hero__glow, .hero__rings circle, .rebal__bar span::after { animation: none !important; }
-  .rebal__bar span { transition: none; }
+  .reveal, .hero__glow, .hero__rings circle { animation: none !important; }
 }

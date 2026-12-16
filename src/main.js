@@ -64,38 +64,70 @@ window.addEventListener('scroll', onScroll, { passive: true });
 window.addEventListener('resize', onScroll);
 update();
 
-// Hero illustration: re-split the pool across lending markets every few seconds.
-const rebal = document.querySelector('.rebal');
-if (rebal && !reduced) {
-  const segs = [...rebal.querySelectorAll('.rebal__bar span')];
-  const pcts = [...rebal.querySelectorAll('.rebal__legend b')];
+// Hero donut: re-split the pool across lending markets every few seconds,
+// while the blended APY in the centre drifts upward within a range.
+const donut = document.querySelector('.donut');
+if (donut) {
+  const segs = [...donut.querySelectorAll('.donut__seg')];
+  const pcts = [...donut.querySelectorAll('.donut__legend b')];
+  const apyEl = donut.querySelector('[data-apy]');
+  const C = 2 * Math.PI * 80;
+  const GAP = 1.2; // % of the ring left empty between segments
   const splits = [
     [45, 25, 20, 10],
-    [20, 40, 25, 15],
+    [22, 38, 25, 15],
     [30, 15, 40, 15],
-    [15, 30, 20, 35],
-    [35, 30, 10, 25],
+    [16, 30, 20, 34],
+    [36, 28, 12, 24],
   ];
+  const APY_MIN = 3.8;
+  const APY_MAX = 9.4;
+  let alloc = splits[0].slice();
+  let apy = 4.2;
   let step = 0;
-  const count = (el, from, to) => {
-    const t0 = performance.now();
-    const tick = (now) => {
-      const k = Math.min(1, (now - t0) / 1200);
-      const e = 1 - Math.pow(1 - k, 3);
-      el.textContent = `${Math.round(from + (to - from) * e)}%`;
-      if (k < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
+
+  const draw = (a) => {
+    let offset = 0;
+    segs.forEach((s, i) => {
+      const len = Math.max(0, a[i] - GAP);
+      s.setAttribute('stroke-dasharray', `${(len / 100) * C} ${C}`);
+      s.setAttribute('stroke-dashoffset', `${-(offset / 100) * C}`);
+      offset += a[i];
+    });
+    pcts.forEach((p, i) => (p.textContent = `${Math.round(a[i])}%`));
   };
-  setInterval(() => {
-    if (document.hidden) return;
-    const prev = splits[step];
-    step = (step + 1) % splits.length;
-    const next = splits[step];
-    segs.forEach((s, i) => s.style.setProperty('--w', next[i]));
-    pcts.forEach((p, i) => count(p, prev[i], next[i]));
-    rebal.classList.remove('is-moving');
-    void rebal.offsetWidth;
-    rebal.classList.add('is-moving');
-  }, 3200);
+  const showApy = (v) => (apyEl.textContent = `${v.toFixed(2)}%`);
+  draw(alloc);
+  showApy(apy);
+
+  // Mostly up, sometimes a small dip; eases back down near the top of the range.
+  const nextApy = (v) => {
+    let d = Math.random() < 0.72 ? 0.25 + Math.random() * 0.75 : -(0.15 + Math.random() * 0.5);
+    if (v + d > APY_MAX) d = -(0.6 + Math.random() * 0.9);
+    return Math.min(APY_MAX, Math.max(APY_MIN, v + d));
+  };
+
+  const animate = (fromA, toA, fromY, toY, ms = 1400) => {
+    const t0 = performance.now();
+    const frame = (now) => {
+      const k = Math.min(1, (now - t0) / ms);
+      const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      draw(fromA.map((f, i) => f + (toA[i] - f) * e));
+      showApy(fromY + (toY - fromY) * e);
+      if (k < 1) requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  };
+
+  if (!reduced) {
+    setInterval(() => {
+      if (document.hidden) return;
+      step = (step + 1) % splits.length;
+      const toA = splits[step];
+      const toY = nextApy(apy);
+      animate(alloc, toA, apy, toY);
+      alloc = toA.slice();
+      apy = toY;
+    }, 3200);
+  }
 }

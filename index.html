@@ -28,35 +28,40 @@
           <div class="hero__noise"></div>
         </div>
         <div class="wrap hero__inner">
-          <h1 class="hero__title">
-            <span class="reveal" style="--i: 0">Pioneering DeFi</span>
-            <span class="reveal" style="--i: 1">yield automation</span>
-            <span class="reveal" style="--i: 2">since 2019.</span>
-          </h1>
-          <div class="hero__row">
-          <div>
-          <p class="hero__lede reveal" style="--i: 3">
-            Idle was one of the first protocols to automate and optimize yield on Ethereum,
-            automatically rebalancing funds between lending markets so no capital sat still.
-          </p>
-          <div class="hero__actions reveal" style="--i: 4">
-            <a class="btn btn--primary" href="https://app.idle.finance/">Open the legacy app</a>
-            <a class="btn" href="https://docs.idle.finance/">Read the docs</a>
-          </div>
+          <div class="hero__text">
+            <h1 class="hero__title">
+              <span class="reveal" style="--i: 0">DeFi</span>
+              <span class="reveal" style="--i: 1">yield automation pioneers</span>
+              <span class="reveal" style="--i: 2">since 2019.</span>
+            </h1>
+            <p class="hero__lede reveal" style="--i: 3">
+              Idle was one of the first protocols to automate and optimize yield on Ethereum,
+              automatically rebalancing funds between lending markets so no capital sat still.
+            </p>
+            <div class="hero__actions reveal" style="--i: 4">
+              <a class="btn btn--primary" href="https://app.idle.finance/">Open the legacy app</a>
+              <a class="btn" href="https://docs.idle.finance/">Read the docs</a>
+            </div>
           </div>
 
-          <figure class="rebal reveal" style="--i: 5">
-            <div class="rebal__bar" aria-hidden="true">
-              <span style="--w: 45"></span><span style="--w: 25"></span><span style="--w: 20"></span><span style="--w: 10"></span>
+          <div class="donut reveal" style="--i: 3" aria-hidden="true">
+            <svg class="donut__svg" viewBox="0 0 200 200">
+              <circle class="donut__track" cx="100" cy="100" r="80" />
+              <circle class="donut__seg" cx="100" cy="100" r="80" />
+              <circle class="donut__seg" cx="100" cy="100" r="80" />
+              <circle class="donut__seg" cx="100" cy="100" r="80" />
+              <circle class="donut__seg" cx="100" cy="100" r="80" />
+            </svg>
+            <div class="donut__center">
+              <span class="donut__apy" data-apy>4.20%</span>
+              <span class="donut__label">Blended APY</span>
             </div>
-            <ul class="rebal__legend" aria-hidden="true">
+            <ul class="donut__legend">
               <li><i></i>Compound <b>45%</b></li>
               <li><i></i>Aave <b>25%</b></li>
               <li><i></i>dYdX <b>20%</b></li>
               <li><i></i>Fulcrum <b>10%</b></li>
             </ul>
-            <figcaption>How an Idle pool worked: deposits were split across lending markets and rebalanced as rates moved. Illustration.</figcaption>
-          </figure>
           </div>
         </div>
 
@@ -111,8 +116,8 @@
               <h3>A hackathon idea</h3>
               <p>
                 At the Gitcoin Beyond Blockchain Relay, in the Open Finance track, the team built a
-                contract that moves pooled funds to whichever lending protocol pays the best rate. It
-                placed second, and the team started to grow.
+                contract that moves pooled funds to whichever lending protocol pays the best rate. The project was awarded among the winners, and the team
+                started to grow.
               </p>
               <p class="event__src">Source: <a href="https://medium.com/consensys-media/labs-spotlight-the-journey-from-hackathon-to-breakout-defi-startup-692297d407a4">Consensys Labs, Nov 2019</a></p>
             </li>
