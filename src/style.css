@@ -205,7 +205,8 @@ h1, h2, h3 { font-family: var(--display); color: var(--paper); margin: 0; }
 
 .logos { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 30px; margin: 22px 0 6px; }
 .logos img { height: 22px; width: auto; filter: brightness(0) invert(1); opacity: .72; }
-.logos--investors img { height: 30px; }
+.logos--investors { display: grid; grid-template-columns: repeat(3, minmax(0, 160px)); justify-content: start; align-items: center; gap: 22px clamp(16px, 4vw, 44px); }
+.logos--investors img { height: 30px; max-width: 100%; object-fit: contain; object-position: left center; }
 .chip { display: inline-flex; align-items: center; gap: 8px; font: 600 17px/1 var(--display); color: rgb(255 255 255 / .78); letter-spacing: -0.01em; }
 .chip img { height: 24px; width: 24px; filter: none; opacity: 1; border-radius: 6px; }
 
