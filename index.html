@@ -16,15 +16,29 @@
 
     <main id="main">
       <section class="hero">
+        <div class="hero__bg" aria-hidden="true">
+          <img class="hero__glow hero__glow--a" src="/assets/bg/Ellipse1.png" alt="" />
+          <img class="hero__glow hero__glow--b" src="/assets/bg/Ellipse2.png" alt="" />
+          <svg class="hero__rings" viewBox="0 0 1200 1200" fill="none">
+            <circle cx="300" cy="0" r="250" />
+            <circle cx="300" cy="0" r="480" />
+            <circle cx="300" cy="0" r="680" />
+            <circle cx="300" cy="0" r="880" />
+          </svg>
+          <div class="hero__noise"></div>
+        </div>
         <div class="wrap hero__inner">
-          <p class="hero__years">2019 &ndash; 2025</p>
-          <h1 class="hero__title">One of DeFi&rsquo;s first yield aggregators.</h1>
-          <p class="hero__lede">
-            For six years Idle moved deposits between lending protocols so that no capital sat idle.
-            The products are no longer maintained, but the contracts are still on-chain and every
-            deposit can still be withdrawn.
+          <p class="hero__years reveal" style="--i: 0">Idle Finance, 2019 &ndash; 2025</p>
+          <h1 class="hero__title">
+            <span class="reveal" style="--i: 1">Pioneering DeFi yield</span>
+            <span class="reveal" style="--i: 2">since 2019.</span>
+          </h1>
+          <p class="hero__lede reveal" style="--i: 3">
+            Idle was one of the first protocols to automate yield on Ethereum, moving deposits between
+            lending markets so no capital sat idle. The products are no longer maintained, but the
+            contracts are still on-chain and every deposit can still be withdrawn.
           </p>
-          <div class="hero__actions">
+          <div class="hero__actions reveal" style="--i: 4">
             <a class="btn btn--primary" href="https://app.idle.finance/">Open the legacy app</a>
             <a class="btn" href="https://docs.idle.finance/">Read the docs</a>
             <a class="btn btn--quiet" href="#recover">Recover funds</a>
