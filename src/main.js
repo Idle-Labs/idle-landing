@@ -1,7 +1,9 @@
-// Story timeline: fill the line, mark events as they pass, keep the sticky year in sync,
-// and shift the page from Idle navy to Pareto ink as the story reaches Pareto.
+// Idle legacy site.
+// Scroll work is kept cheap: styles that cascade (--p) only change when their value
+// changes by a visible step, and the timeline line is clipped on its own element.
 
 const timeline = document.querySelector('.timeline');
+const fill = document.querySelector('.timeline__fill');
 const events = [...document.querySelectorAll('.event')];
 const yearEl = document.querySelector('[data-year-display]');
 const pareto = document.querySelector('.event--pareto');
@@ -9,44 +11,85 @@ const handoff = document.querySelector('.handoff');
 const recover = document.querySelector('#recover');
 const root = document.documentElement;
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const EASE_OUT = 'cubic-bezier(0.23, 1, 0.32, 1)';
 
 const clamp = (v) => Math.min(1, Math.max(0, v));
 
+/* Sticky year: digits roll up (forward) or down (backward) when the year changes */
+let shownYear = '';
+function renderYear(year) {
+  yearEl.textContent = '';
+  for (const ch of year) {
+    const d = document.createElement('span');
+    d.className = 'd';
+    const inner = document.createElement('span');
+    inner.textContent = ch;
+    d.append(inner);
+    yearEl.append(d);
+  }
+  shownYear = year;
+}
 function setYear(year, final) {
-  if (!yearEl || yearEl.textContent === year) return;
-  yearEl.textContent = year;
+  if (!yearEl) return;
   yearEl.classList.toggle('is-final', final);
+  if (year === shownYear) return;
+  if (!shownYear || reduced || year.length !== shownYear.length) {
+    renderYear(year);
+    return;
+  }
+  const dir = Number(year) > Number(shownYear) ? 1 : -1;
+  const slots = [...yearEl.querySelectorAll('.d')];
+  [...year].forEach((ch, i) => {
+    const slot = slots[i];
+    const current = slot.lastElementChild;
+    if (current.textContent === ch) return;
+    // drop anything still mid-roll so rapid scrolling never stacks digits
+    while (slot.children.length > 1) slot.firstElementChild.remove();
+    const next = document.createElement('span');
+    next.textContent = ch;
+    slot.append(next);
+    const opts = { duration: 520, easing: EASE_OUT, delay: (year.length - 1 - i) * 40, fill: 'both' };
+    current.animate([{ transform: 'translateY(0)', opacity: 1 }, { transform: `translateY(${-dir * 100}%)`, opacity: 0 }], opts)
+      .finished.then(() => current.remove(), () => {});
+    next.animate([{ transform: `translateY(${dir * 100}%)`, opacity: 0 }, { transform: 'translateY(0)', opacity: 1 }], opts);
+  });
+  shownYear = year;
 }
 
+let lastP = -1;
+let lastFill = -1;
 function update() {
   if (!timeline) return;
   const vh = window.innerHeight;
   const focus = vh * 0.55; // the reading line
 
   const t = timeline.getBoundingClientRect();
-  timeline.style.setProperty('--fill', clamp((focus - t.top) / t.height).toFixed(4));
+  const f = Math.round(clamp((focus - t.top) / t.height) * 1000) / 1000;
+  if (fill && f !== lastFill) {
+    fill.style.clipPath = `inset(0 0 ${((1 - f) * 100).toFixed(1)}% 0)`;
+    lastFill = f;
+  }
 
   let current = events[0];
   for (const ev of events) {
-    const top = ev.getBoundingClientRect().top;
-    const seen = top < focus;
-    ev.classList.toggle('is-seen', seen || reduced);
+    const seen = reduced || ev.getBoundingClientRect().top < focus;
+    if (ev.classList.contains('is-seen') !== seen) ev.classList.toggle('is-seen', seen);
     if (seen) current = ev;
   }
   if (current) setYear(current.dataset.year, current === pareto);
 
-  // Colour handoff: starts when the Pareto event reaches the reading line,
-  // completes when the Pareto call to action is in view.
+  // Colour handoff: starts when the Pareto event reaches the reading line, completes
+  // when the Pareto call to action is in view, then hands back to Idle navy.
   if (pareto && handoff) {
     const start = pareto.getBoundingClientRect().top - focus;
     const end = handoff.getBoundingClientRect().top - vh * 0.6;
     let p = start >= 0 ? 0 : clamp(-start / Math.max(1, -start + end));
-    // ...and hands back to Idle navy for the sections that follow the story.
-    if (recover) {
-      const r = recover.getBoundingClientRect().top;
-      p *= clamp((r - vh * 0.35) / (vh * 0.5));
+    if (recover) p *= clamp((recover.getBoundingClientRect().top - vh * 0.35) / (vh * 0.5));
+    p = Math.round(p * 40) / 40; // 40 visible steps; no restyle when nothing changes
+    if (p !== lastP) {
+      root.style.setProperty('--p', String(p));
+      lastP = p;
     }
-    root.style.setProperty('--p', p.toFixed(3));
   }
 }
 
@@ -59,20 +102,19 @@ function onScroll() {
     update();
   });
 }
-
 window.addEventListener('scroll', onScroll, { passive: true });
 window.addEventListener('resize', onScroll);
 update();
 
-// Hero donut: re-split the pool across lending markets every few seconds,
-// while the blended APY in the centre drifts upward within a range.
+/* Hero donut: re-split the pool every few seconds while the blended APY drifts up in a range.
+   Pauses when off screen or in a background tab. */
 const donut = document.querySelector('.donut');
 if (donut) {
   const segs = [...donut.querySelectorAll('.donut__seg')];
   const pcts = [...donut.querySelectorAll('.donut__legend b')];
   const apyEl = donut.querySelector('[data-apy]');
   const C = 2 * Math.PI * 80;
-  const GAP = 1.2; // % of the ring left empty between segments
+  const GAP = 1.2;
   const splits = [
     [45, 25, 20, 10],
     [22, 38, 25, 15],
@@ -85,6 +127,7 @@ if (donut) {
   let alloc = splits[0].slice();
   let apy = 4.2;
   let step = 0;
+  let visible = true;
 
   const draw = (a) => {
     let offset = 0;
@@ -100,7 +143,6 @@ if (donut) {
   draw(alloc);
   showApy(apy);
 
-  // Mostly up, sometimes a small dip; eases back down near the top of the range.
   const nextApy = (v) => {
     let d = Math.random() < 0.72 ? 0.25 + Math.random() * 0.75 : -(0.15 + Math.random() * 0.5);
     if (v + d > APY_MAX) d = -(0.6 + Math.random() * 0.9);
@@ -119,9 +161,11 @@ if (donut) {
     requestAnimationFrame(frame);
   };
 
+  new IntersectionObserver(([entry]) => (visible = entry.isIntersecting)).observe(donut);
+
   if (!reduced) {
     setInterval(() => {
-      if (document.hidden) return;
+      if (document.hidden || !visible) return;
       step = (step + 1) % splits.length;
       const toA = splits[step];
       const toY = nextApy(apy);
@@ -130,4 +174,56 @@ if (donut) {
       apy = toY;
     }, 3200);
   }
+}
+
+/* Copy buttons */
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    const ta = Object.assign(document.createElement('textarea'), { value: text });
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.append(ta);
+    ta.select();
+    const ok = document.execCommand('copy');
+    ta.remove();
+    return ok;
+  }
+}
+document.addEventListener('click', async (e) => {
+  const btn = e.target.closest('.copy');
+  if (!btn) return;
+  const src = btn.dataset.copyFrom ? document.querySelector(btn.dataset.copyFrom) : null;
+  const text = src ? src.textContent.trim() : btn.dataset.copy;
+  if (!text || !(await copyText(text))) return;
+  btn.classList.add('is-copied');
+  btn.setAttribute('aria-label', 'Copied');
+  clearTimeout(btn._t);
+  btn._t = setTimeout(() => {
+    btn.classList.remove('is-copied');
+    btn.setAttribute('aria-label', src ? 'Copy amount' : `Copy ${btn.dataset.copy}`);
+  }, 1400);
+});
+
+/* Token amount -> 18-decimal integer, exact (string maths, no floating point) */
+const convIn = document.querySelector('[data-conv-in]');
+const convOut = document.querySelector('[data-conv-out]');
+const convErr = document.querySelector('[data-conv-err]');
+if (convIn && convOut) {
+  const toWei = (raw) => {
+    const v = raw.trim().replace(/,/g, '.').replace(/_/g, '');
+    if (!v) return '';
+    const m = /^(\d*)(?:\.(\d{0,18}))?$/.exec(v);
+    if (!m || (m[1] === '' && !m[2])) return null;
+    const wei = (BigInt(m[1] || '0') * 10n ** 18n + BigInt((m[2] || '').padEnd(18, '0') || '0')).toString();
+    return wei;
+  };
+  convIn.addEventListener('input', () => {
+    const wei = toWei(convIn.value);
+    convErr.hidden = wei !== null;
+    if (wei === null) return;
+    convOut.textContent = wei === '' ? '1500000000000000000' : wei;
+  });
 }
